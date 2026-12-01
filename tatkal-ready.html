@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b2a5b">
+<meta name="description" content="Tatkal Ready — a personal IRCTC Tatkal preparation and timing tool. Saved passenger profiles, one-click booking prep, live countdown. You book manually on IRCTC.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tatkal Ready">
+<link id="appIcon" rel="icon">
+<link id="appManifest" rel="manifest">
 <title>Tatkal Ready</title>
 <style>
   :root {
@@ -271,6 +278,7 @@
     <div id="quickCopy">
       <h4 style="color:var(--navy);margin:14px 0 6px">Copy in booking order → paste into IRCTC</h4>
       <div id="qcGroups"></div>
+      <button type="button" class="btn-ghost btn-big" id="copyAllBtn" style="margin:4px 0 8px">📋 Copy everything as one block</button>
       <button type="button" class="btn-primary btn-big" id="openIrctc2" style="margin-top:4px">Open IRCTC &amp; book manually ↗</button>
     </div>
   </section>
@@ -335,20 +343,32 @@
     <div id="histList" style="margin-top:14px"></div>
   </section>
 
-  <section class="card">
-    <div class="note" id="legalNote">
-      Tatkal Ready never logs in to IRCTC, never auto-fills or submits IRCTC forms, never touches captchas and never
-      handles payments or your IP address. It prepares your details so you book manually and fast. All data stays in
-      this browser on this device.
+  <section class="card" aria-labelledby="dataTitle">
+    <h2 id="dataTitle">Data &amp; backup</h2>
+    <p class="muted">Everything is stored only in this browser on this device. Back up your passengers and history to a file so you don't lose them if you clear the browser or switch devices.</p>
+    <div class="actions" style="margin-top:10px">
+      <button type="button" class="btn-ghost" id="exportBtn">⬇ Export backup</button>
+      <button type="button" class="btn-ghost" id="importBtn">⬆ Import backup</button>
     </div>
-    <div class="actions" style="margin-top:12px"><button type="button" class="btn-danger" id="clearAll">🗑 Clear all data</button></div>
+    <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+    <div class="actions" style="margin-top:10px"><button type="button" class="btn-danger" id="clearAll">🗑 Clear all data</button></div>
+
+    <div class="note" id="legalNote" style="margin-top:14px">
+      <strong>Independent personal tool.</strong> Tatkal Ready is not affiliated with, endorsed by, or connected to IRCTC or
+      Indian Railways. It does <strong>not</strong> book tickets, log in to IRCTC, auto-fill or submit IRCTC forms, solve
+      captchas, or handle payments. It only helps you prepare and time your own manual booking. Automated or bulk Tatkal
+      booking is against IRCTC rules and the law — use this to book your own tickets, faster.
+    </div>
   </section>
 
   </div>
 
 </main>
 
-<footer>Tatkal rule used for the countdown: opens 1 day before the journey date, 10:00 AM IST for AC classes and 11:00 AM IST for non-AC. Always confirm on irctc.co.in.</footer>
+<footer>
+  Countdown rule: Tatkal opens 1 day before the journey date, 10:00 AM IST for AC classes and 11:00 AM IST for non-AC. Always confirm on irctc.co.in.<br>
+  Tatkal Ready is an independent tool and is not affiliated with IRCTC or Indian Railways. It does not book tickets. © <span id="yr"></span> Tatkal Ready.
+</footer>
 
 <div class="toast" id="toast"></div>
 <div id="printArea"></div>
@@ -455,8 +475,14 @@
   $("pfSave").addEventListener("click", function () {
     var name = $("pfName").value.trim();
     if (!name) { toast("Enter a name"); $("pfName").focus(); return; }
-    var rec = { name: name, age: $("pfAge").value.trim(), gender: $("pfGender").value, mobile: $("pfMobile").value.trim(),
-      email: $("pfEmail").value.trim(), berth: $("pfBerth").value, clsPref: $("pfCls").value, idType: $("pfId2").value };
+    var age = $("pfAge").value.trim();
+    if (age && (isNaN(+age) || +age < 1 || +age > 125)) { toast("Age should be 1–125"); $("pfAge").focus(); return; }
+    var mobile = $("pfMobile").value.replace(/\D/g, "");
+    if (mobile && mobile.length !== 10 && !confirm("Mobile number isn't 10 digits. Save anyway?")) { $("pfMobile").focus(); return; }
+    var email = $("pfEmail").value.trim();
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && !confirm("That email looks invalid. Save anyway?")) { $("pfEmail").focus(); return; }
+    var rec = { name: name, age: age, gender: $("pfGender").value, mobile: mobile,
+      email: email, berth: $("pfBerth").value, clsPref: $("pfCls").value, idType: $("pfId2").value };
     var id = $("pfId").value;
     if (id) { var p = profById(id); if (p) Object.assign(p, rec); toast("Passenger updated"); }
     else { rec.id = uid(); state.profiles.push(rec); toast("Passenger saved"); }
@@ -667,8 +693,11 @@
     if (s === "Waitlisted") return "st-Waitlisted"; if (s === "Failed" || s === "Cancelled") return "st-Failed";
     return "st-Other";
   }
+  $("hPnr").addEventListener("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 10); });
   $("hAdd").addEventListener("click", function () {
-    var pnr = $("hPnr").value.trim();
+    var pnr = $("hPnr").value.replace(/\D/g, "");
+    if (pnr && pnr.length !== 10 && !confirm("A PNR is 10 digits. Save this record anyway?")) { $("hPnr").focus(); return; }
+    if (pnr && state.history.some(function (x) { return x.pnr === pnr; }) && !confirm("That PNR is already in your history. Add again?")) return;
     var rec = {
       id: uid(), when: Date.now(), pnr: pnr, status: $("hStatus").value, note: $("hNote").value.trim(),
       train: state.trip.train, from: state.trip.from, to: state.trip.to, date: state.trip.date,
@@ -795,7 +824,102 @@
     toast("All data cleared");
   });
 
+  // ---------- Copy everything as one block ----------
+  function buildAllText() {
+    var t = state.trip, L = [];
+    L.push("TATKAL BOOKING — " + (t.train || "(train)"));
+    L.push("From: " + (t.from || "-") + "   To: " + (t.to || "-"));
+    L.push("Date: " + (t.date || "-") + "   Class: " + (t.cls || "-") + "   Quota: " + (t.quota || "-"));
+    if (t.backup) L.push("Backup train: " + t.backup);
+    L.push("");
+    selectedProfiles().forEach(function (p, i) {
+      L.push("Passenger " + (i + 1) + ": " + [p.name, p.age, p.gender, p.berth, p.idType].filter(Boolean).join(" | "));
+      if (p.mobile || p.email) L.push("   " + [p.mobile, p.email].filter(Boolean).join("  "));
+    });
+    return L.join("\n").trim();
+  }
+  $("copyAllBtn").addEventListener("click", function () { copyText(buildAllText(), $("copyAllBtn")); });
+
+  // ---------- Backup: export / import ----------
+  var downloadsCap; // undefined = unknown, null = unavailable, object = namespace
+  function getDownloads() {
+    if (downloadsCap !== undefined) return Promise.resolve(downloadsCap);
+    if (!(window.claude && window.claude.use)) { downloadsCap = null; return Promise.resolve(null); }
+    return Promise.resolve(window.claude.use("downloads")).then(function (ns) { downloadsCap = ns || null; return downloadsCap; }, function () { downloadsCap = null; return null; });
+  }
+  function anchorDownload(text, filename) {
+    try {
+      var blob = new Blob([text], { type: "application/json" });
+      var url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      toast("Backup downloaded");
+    } catch (e) { toast("Could not export"); }
+  }
+  $("exportBtn").addEventListener("click", function () {
+    var data = { app: "TatkalReady", version: 2, exportedAt: new Date().toISOString(),
+      trip: state.trip, profiles: state.profiles, combos: state.combos, checks: state.checks, history: state.history };
+    var json = JSON.stringify(data, null, 2);
+    var filename = "tatkal-ready-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    getDownloads().then(function (dl) {
+      if (dl && dl.save) {
+        dl.save({ filename: filename, data: json }).then(function () { toast("Backup saved"); },
+          function (e) { if (!(e && e.code === "declined")) anchorDownload(json, filename); });
+      } else { anchorDownload(json, filename); }
+    });
+  });
+  $("importBtn").addEventListener("click", function () { $("importFile").click(); });
+  $("importFile").addEventListener("change", function (e) {
+    var file = e.target.files && e.target.files[0]; if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var d = JSON.parse(reader.result);
+        if (!d || d.app !== "TatkalReady") { toast("Not a Tatkal Ready backup"); return; }
+        if (!confirm("Import backup? This replaces your current trip, passengers, combos and history on this device.")) return;
+        state.trip = Object.assign(defaultState().trip, d.trip || {});
+        state.profiles = Array.isArray(d.profiles) ? d.profiles : [];
+        state.combos = Array.isArray(d.combos) ? d.combos : [];
+        state.history = Array.isArray(d.history) ? d.history : [];
+        state.checks = CHECKS.map(function (_, i) { return !!(d.checks && d.checks[i]); });
+        state.selected = []; state.firedAlerts = {};
+        save();
+        document.querySelectorAll("[data-trip]").forEach(function (el) { el.value = state.trip[el.getAttribute("data-trip")] || ""; });
+        renderProfiles(); renderChecks(); renderHistory(); tick();
+        toast("Backup imported");
+      } catch (err) { toast("Could not read that file"); }
+      finally { e.target.value = ""; }
+    };
+    reader.readAsText(file);
+  });
+
+  // ---------- Installable app (manifest + icon) ----------
+  function setupPWA() {
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'>" +
+      "<rect width='512' height='512' rx='104' fill='#0b2a5b'/>" +
+      "<rect x='140' y='96' width='232' height='248' rx='30' fill='#fff'/>" +
+      "<rect x='168' y='140' width='176' height='96' rx='12' fill='#0b2a5b'/>" +
+      "<circle cx='196' cy='300' r='22' fill='#0b2a5b'/><circle cx='316' cy='300' r='22' fill='#0b2a5b'/>" +
+      "<rect x='150' y='360' width='60' height='40' rx='8' fill='#fff'/><rect x='302' y='360' width='60' height='40' rx='8' fill='#fff'/>" +
+      "<text x='256' y='470' font-size='70' text-anchor='middle' fill='#fff' font-family='Arial,sans-serif' font-weight='bold'>TATKAL</text></svg>";
+    var iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    var icon = $("appIcon"); if (icon) { icon.type = "image/svg+xml"; icon.href = iconUrl; }
+    try {
+      var manifest = {
+        name: "Tatkal Ready", short_name: "Tatkal Ready",
+        description: "Personal IRCTC Tatkal preparation and timing tool.",
+        display: "standalone", orientation: "portrait", start_url: ".", scope: ".",
+        background_color: "#f3f5fa", theme_color: "#0b2a5b",
+        icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
+      };
+      var mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      var mLink = $("appManifest"); if (mLink) mLink.href = URL.createObjectURL(mBlob);
+    } catch (e) {}
+  }
+
   // ---------- Init ----------
+  setupPWA();
+  var yr = $("yr"); if (yr) yr.textContent = new Date().getFullYear();
   renderProfiles(); renderChecks(); renderHistory(); renderSteps({}); updateNotifBtn(); tick();
   setTimeout(function () { tick(); setInterval(tick, 250); }, 1000 - (Date.now() % 1000));
   document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
