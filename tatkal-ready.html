@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b3d91">
+<title>Tatkal Ready</title>
+<style>
+  :root {
+    --blue: #0b3d91;
+    --blue-dark: #082c6a;
+    --blue-soft: #e8eef9;
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --text: #1a2233;
+    --muted: #5b6577;
+    --border: #d6dce8;
+    --green: #1b7f3b;
+    --green-soft: #e6f4ea;
+    --red: #b3261e;
+    --red-soft: #fdecea;
+    --amber: #a15c00;
+    --amber-soft: #fff4e0;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  header {
+    background: var(--blue);
+    color: #fff;
+    padding: 14px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  }
+  header .row { max-width: 760px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  header h1 { margin: 0; font-size: 1.3rem; letter-spacing: .2px; }
+  header small { display: block; opacity: .8; font-size: .8rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  section.card > h2 {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    color: var(--blue);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+  .grid .full { grid-column: 1 / -1; }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  label { display: block; font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  input, select {
+    width: 100%;
+    min-height: 48px;
+    font-size: 1rem;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+  }
+  input:focus, select:focus { outline: 3px solid rgba(11,61,145,.25); border-color: var(--blue); }
+  .with-copy { display: flex; gap: 6px; }
+  .with-copy input, .with-copy select { flex: 1; min-width: 0; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    min-height: 48px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:active { background: var(--blue-dark); }
+  .btn-outline { background: #fff; color: var(--blue); border-color: var(--blue); }
+  .btn-danger { background: #fff; color: var(--red); border-color: var(--red); }
+  .btn-copy {
+    background: var(--blue-soft); color: var(--blue);
+    min-width: 72px; padding: 8px 10px; font-size: .9rem;
+  }
+  .btn-copy.done { background: var(--green-soft); color: var(--green); }
+  .btn-big { width: 100%; font-size: 1.15rem; min-height: 60px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .actions > * { flex: 1 1 180px; }
+
+  /* Countdown */
+  .countdown { text-align: center; }
+  .countdown .target { color: var(--muted); font-size: .95rem; margin-bottom: 8px; }
+  .clock {
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(2.4rem, 11vw, 4.2rem);
+    font-weight: 800;
+    color: var(--blue);
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+  .clock-labels { display: flex; justify-content: center; gap: clamp(18px, 7vw, 48px); color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
+  .status-pill { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: .9rem; background: var(--blue-soft); color: var(--blue); }
+  .status-pill.warn { background: var(--amber-soft); color: var(--amber); }
+  .status-pill.go { background: var(--green-soft); color: var(--green); }
+  .status-pill.past { background: var(--red-soft); color: var(--red); }
+  .now-ist { margin-top: 8px; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .clock.urgent { color: var(--red); }
+
+  /* Alert banner */
+  #banner {
+    display: none;
+    position: fixed; left: 12px; right: 12px; top: 74px; z-index: 20;
+    max-width: 736px; margin: 0 auto;
+    background: var(--amber-soft); color: var(--amber);
+    border: 2px solid var(--amber); border-radius: var(--radius);
+    padding: 14px 16px; font-weight: 700; font-size: 1.05rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,.2);
+  }
+  #banner.show { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+  #banner button { min-height: 40px; background: var(--amber); color: #fff; }
+
+  /* Passengers */
+  .pax { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; background: #fbfcfe; }
+  .pax-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .pax-head strong { color: var(--blue); }
+  .pax-head button { min-height: 40px; padding: 6px 12px; font-size: .9rem; }
+
+  /* Checklist */
+  .check { display: flex; align-items: center; gap: 12px; padding: 12px 6px; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 1rem; }
+  .check:last-child { border-bottom: 0; }
+  .check input { width: 26px; height: 26px; min-height: 0; flex: 0 0 26px; accent-color: var(--blue); }
+  .check.done span { color: var(--green); text-decoration: line-through; }
+  .progress { height: 8px; background: var(--blue-soft); border-radius: 99px; overflow: hidden; margin-bottom: 8px; }
+  .progress > div { height: 100%; background: var(--green); width: 0; transition: width .25s; }
+  .muted { color: var(--muted); font-size: .85rem; }
+  .note { background: var(--blue-soft); border-radius: 10px; padding: 10px 12px; font-size: .88rem; color: var(--blue-dark); }
+  footer { max-width: 760px; margin: 0 auto; padding: 4px 16px 32px; color: var(--muted); font-size: .8rem; text-align: center; }
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--text); color: #fff; padding: 10px 16px; border-radius: 10px;
+    font-size: .9rem; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 30;
+  }
+  .toast.show { opacity: .95; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="row">
+    <div>
+      <h1>🚆 Tatkal Ready</h1>
+      <small>Personal prep &amp; timing tool — book manually on IRCTC</small>
+    </div>
+  </div>
+</header>
+
+<div id="banner" role="alert"><span id="bannerText"></span><button type="button" id="bannerClose">OK</button></div>
+
+<main>
+
+  <!-- Countdown -->
+  <section class="card countdown" aria-labelledby="cdTitle">
+    <h2 id="cdTitle" style="justify-content:center">Tatkal opens in</h2>
+    <div class="target" id="cdTarget">Enter a journey date and class below.</div>
+    <div class="clock" id="cdClock">--:--:--</div>
+    <div class="clock-labels"><span>Hours</span><span>Min</span><span>Sec</span></div>
+    <div><span class="status-pill" id="cdStatus">Waiting for trip details</span></div>
+    <div class="now-ist" id="nowIst"></div>
+    <div class="actions" style="margin-top:14px">
+      <button type="button" class="btn-outline" id="testSound">🔔 Test alert sound</button>
+      <button type="button" class="btn-outline" id="enableNotif">Enable notifications</button>
+    </div>
+  </section>
+
+  <button type="button" class="btn-primary btn-big" id="openIrctc">Open IRCTC ↗</button>
+
+  <!-- Trip card -->
+  <section class="card" aria-labelledby="tripTitle">
+    <h2 id="tripTitle">Trip</h2>
+    <div class="grid">
+      <div>
+        <label for="from">From station</label>
+        <div class="with-copy"><input id="from" data-trip="from" placeholder="e.g. NDLS" autocomplete="off"><button type="button" class="btn-copy" data-copy-from="from">Copy</button></div>
+      </div>
+      <div>
+        <label for="to">To station</label>
+        <div class="with-copy"><input id="to" data-trip="to" placeholder="e.g. BCT" autocomplete="off"><button type="button" class="btn-copy" data-copy-from="to">Copy</button></div>
+      </div>
+      <div>
+        <label for="date">Journey date</label>
+        <input id="date" data-trip="date" type="date">
+      </div>
+      <div>
+        <label for="cls">Class</label>
+        <select id="cls" data-trip="cls">
+          <option value="">Select class</option>
+          <option value="1A">1A — First AC</option>
+          <option value="EC">EC — Executive Chair Car</option>
+          <option value="2A">2A — AC 2 Tier</option>
+          <option value="3A">3A — AC 3 Tier</option>
+          <option value="3E">3E — AC 3 Economy</option>
+          <option value="CC">CC — AC Chair Car</option>
+          <option value="SL">SL — Sleeper</option>
+          <option value="2S">2S — Second Sitting</option>
+        </select>
+      </div>
+      <div class="full">
+        <label for="train">Train number &amp; name</label>
+        <div class="with-copy"><input id="train" data-trip="train" placeholder="e.g. 12952 Mumbai Rajdhani" autocomplete="off"><button type="button" class="btn-copy" data-copy-from="train">Copy</button></div>
+      </div>
+      <div>
+        <label for="quota">Quota</label>
+        <select id="quota" data-trip="quota">
+          <option value="Tatkal">Tatkal</option>
+          <option value="Premium Tatkal">Premium Tatkal</option>
+        </select>
+      </div>
+      <div>
+        <label for="backup">Backup train</label>
+        <div class="with-copy"><input id="backup" data-trip="backup" placeholder="e.g. 12904 Golden Temple Mail" autocomplete="off"><button type="button" class="btn-copy" data-copy-from="backup">Copy</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Passengers -->
+  <section class="card" aria-labelledby="paxTitle">
+    <h2 id="paxTitle">Passengers <span class="muted" id="paxCount"></span></h2>
+    <div id="paxList"></div>
+    <button type="button" class="btn-outline" id="addPax" style="width:100%">+ Add passenger</button>
+  </section>
+
+  <!-- Checklist -->
+  <section class="card" aria-labelledby="ckTitle">
+    <h2 id="ckTitle">Pre-booking checklist <span class="muted" id="ckCount"></span></h2>
+    <div class="progress"><div id="ckBar"></div></div>
+    <div id="checklist"></div>
+    <div class="actions" style="margin-top:10px">
+      <button type="button" class="btn-outline" id="resetChecks">Untick all</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="note">
+      Tatkal Ready never logs in to IRCTC, never fills IRCTC forms, never touches captchas and never handles payments.
+      All data stays in this browser's local storage on this device.
+    </div>
+    <div class="actions" style="margin-top:12px">
+      <button type="button" class="btn-danger" id="clearAll">🗑 Clear all data</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>Timings are based on the IRCTC Tatkal rule: opens 1 day before the journey date, 10:00 AM IST for AC classes and 11:00 AM IST for non-AC classes. Always confirm on irctc.co.in.</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORE_KEY = "tatkalReady.v1";
+  var MAX_PAX = 4;
+  var AC_CLASSES = ["1A", "EC", "2A", "3A", "3E", "CC", "EA"];
+  var CHECKS = [
+    "Logged in to IRCTC 5 minutes early",
+    "Aadhaar verified on the IRCTC account",
+    "Passengers saved in IRCTC Master List",
+    "eWallet funded or UPI app open",
+    "Backup train noted",
+    "Stable internet connection"
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- Storage ----------
+  function defaultState() {
+    return {
+      trip: { from: "", to: "", date: "", cls: "", train: "", quota: "Tatkal", backup: "" },
+      pax: [],
+      checks: CHECKS.map(function () { return false; }),
+      firedAlerts: {}
+    };
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return defaultState();
+      var s = JSON.parse(raw);
+      var d = defaultState();
+      return {
+        trip: Object.assign(d.trip, s.trip || {}),
+        pax: Array.isArray(s.pax) ? s.pax.slice(0, MAX_PAX) : [],
+        checks: CHECKS.map(function (_, i) { return !!(s.checks && s.checks[i]); }),
+        firedAlerts: s.firedAlerts || {}
+      };
+    } catch (e) { return defaultState(); }
+  }
+  var state = load();
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // ---------- Toast & copy ----------
+  var toastTimer;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1600);
+  }
+  function copyText(text, btn) {
+    text = (text || "").trim();
+    if (!text) { toast("Nothing to copy"); return; }
+    var done = function () {
+      if (btn) {
+        btn.classList.add("done");
+        var old = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.classList.remove("done"); btn.textContent = old; }, 1200);
+      }
+      toast("Copied: " + text);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  // ---------- Trip ----------
+  document.querySelectorAll("[data-trip]").forEach(function (el) {
+    var key = el.getAttribute("data-trip");
+    el.value = state.trip[key] || el.value;
+    var handler = function () {
+      state.trip[key] = el.value;
+      if (key === "date" || key === "cls") state.firedAlerts = {};
+      save();
+      tick();
+    };
+    el.addEventListener("input", handler);
+    el.addEventListener("change", handler);
+  });
+  document.querySelectorAll("[data-copy-from]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      copyText($(btn.getAttribute("data-copy-from")).value, btn);
+    });
+  });
+
+  // ---------- Passengers ----------
+  var PAX_FIELDS = [
+    { key: "name", label: "Full name", type: "text", placeholder: "As on ID card", full: true },
+    { key: "age", label: "Age", type: "number", placeholder: "e.g. 34" },
+    { key: "gender", label: "Gender", type: "select", options: ["Male", "Female", "Transgender"] },
+    { key: "berth", label: "Berth preference", type: "select", options: ["No preference", "Lower", "Middle", "Upper", "Side Lower", "Side Upper", "Window Side"] },
+    { key: "idType", label: "ID type", type: "select", options: ["Aadhaar Card", "PAN Card", "Driving Licence", "Passport", "Voter ID", "Other Govt ID"] }
+  ];
+  function newPax() { return { name: "", age: "", gender: "Male", berth: "No preference", idType: "Aadhaar Card" }; }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function renderPax() {
+    var list = $("paxList");
+    list.innerHTML = "";
+    state.pax.forEach(function (p, i) {
+      var box = document.createElement("div");
+      box.className = "pax";
+      var html = '<div class="pax-head"><strong>Passenger ' + (i + 1) + '</strong>' +
+        '<button type="button" class="btn-danger" data-remove="' + i + '">Remove</button></div><div class="grid">';
+      PAX_FIELDS.forEach(function (f) {
+        var id = "pax" + i + "_" + f.key;
+        var val = p[f.key] == null ? "" : p[f.key];
+        var control;
+        if (f.type === "select") {
+          control = '<select id="' + id + '" data-pax="' + i + '" data-field="' + f.key + '">' +
+            f.options.map(function (o) {
+              return '<option' + (o === val ? " selected" : "") + '>' + escapeHtml(o) + '</option>';
+            }).join("") + '</select>';
+        } else {
+          control = '<input id="' + id + '" type="' + f.type + '" ' + (f.type === "number" ? 'inputmode="numeric" min="1" max="125" ' : "") +
+            'placeholder="' + escapeHtml(f.placeholder || "") + '" value="' + escapeHtml(val) + '" data-pax="' + i + '" data-field="' + f.key + '" autocomplete="off">';
+        }
+        html += '<div' + (f.full ? ' class="full"' : "") + '><label for="' + id + '">' + f.label + '</label>' +
+          '<div class="with-copy">' + control + '<button type="button" class="btn-copy" data-copy-pax="' + id + '">Copy</button></div></div>';
+      });
+      html += "</div>";
+      box.innerHTML = html;
+      list.appendChild(box);
+    });
+    $("paxCount").textContent = state.pax.length + " / " + MAX_PAX;
+    $("addPax").disabled = state.pax.length >= MAX_PAX;
+    $("addPax").textContent = state.pax.length >= MAX_PAX ? "Maximum 4 passengers per Tatkal ticket" : "+ Add passenger";
+  }
+  $("paxList").addEventListener("input", onPaxEdit);
+  $("paxList").addEventListener("change", onPaxEdit);
+  function onPaxEdit(e) {
+    var el = e.target;
+    if (!el.hasAttribute("data-pax")) return;
+    state.pax[+el.getAttribute("data-pax")][el.getAttribute("data-field")] = el.value;
+    save();
+  }
+  $("paxList").addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.hasAttribute("data-copy-pax")) {
+      copyText($(t.getAttribute("data-copy-pax")).value, t);
+    } else if (t.hasAttribute("data-remove")) {
+      var i = +t.getAttribute("data-remove");
+      var name = state.pax[i].name || ("Passenger " + (i + 1));
+      if (confirm("Remove " + name + "?")) {
+        state.pax.splice(i, 1);
+        save();
+        renderPax();
+      }
+    }
+  });
+  $("addPax").addEventListener("click", function () {
+    if (state.pax.length >= MAX_PAX) return;
+    state.pax.push(newPax());
+    save();
+    renderPax();
+    var first = $("pax" + (state.pax.length - 1) + "_name");
+    if (first) first.focus();
+  });
+
+  // ---------- Checklist ----------
+  function renderChecks() {
+    var wrap = $("checklist");
+    wrap.innerHTML = "";
+    CHECKS.forEach(function (text, i) {
+      var lab = document.createElement("label");
+      lab.className = "check" + (state.checks[i] ? " done" : "");
+      lab.innerHTML = '<input type="checkbox"' + (state.checks[i] ? " checked" : "") + '><span>' + escapeHtml(text) + '</span>';
+      lab.querySelector("input").addEventListener("change", function (e) {
+        state.checks[i] = e.target.checked;
+        save();
+        renderChecks();
+      });
+      wrap.appendChild(lab);
+    });
+    var n = state.checks.filter(Boolean).length;
+    $("ckCount").textContent = n + " / " + CHECKS.length;
+    $("ckBar").style.width = (n / CHECKS.length * 100) + "%";
+  }
+  $("resetChecks").addEventListener("click", function () {
+    state.checks = CHECKS.map(function () { return false; });
+    save();
+    renderChecks();
+  });
+
+  // ---------- Tatkal time (always IST, whatever the device timezone) ----------
+  function isAC(cls) { return AC_CLASSES.indexOf(cls) !== -1; }
+  function tatkalOpening() {
+    var d = state.trip.date, cls = state.trip.cls;
+    if (!d || !cls) return null;
+    var parts = d.split("-").map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return null;
+    var hourIST = isAC(cls) ? 10 : 11;
+    // One day before journey, hourIST:00 IST == (hourIST - 5):30 UTC on that day.
+    var ms = Date.UTC(parts[0], parts[1] - 1, parts[2] - 1, hourIST - 5, -30, 0);
+    return { ms: ms, hourIST: hourIST, ac: isAC(cls) };
+  }
+  function fmtIST(ms, withTime) {
+    var opts = { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short", year: "numeric" };
+    if (withTime) { opts.hour = "2-digit"; opts.minute = "2-digit"; opts.second = "2-digit"; opts.hour12 = true; }
+    try { return new Intl.DateTimeFormat("en-IN", opts).format(new Date(ms)); }
+    catch (e) { return new Date(ms).toString(); }
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  // ---------- Sound & alerts ----------
+  var audioCtx = null;
+  function getCtx() {
+    if (!audioCtx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    return audioCtx;
+  }
+  // Unlock audio on first interaction (mobile browsers require a gesture).
+  ["click", "touchstart", "keydown"].forEach(function (ev) {
+    document.addEventListener(ev, function unlock() { getCtx(); document.removeEventListener(ev, unlock); }, { once: true });
+  });
+  function beep(times) {
+    var ctx = getCtx();
+    if (!ctx) return;
+    var t = ctx.currentTime + 0.05;
+    for (var i = 0; i < times; i++) {
+      var osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = "square";
+      osc.frequency.value = i % 2 ? 1046 : 880;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.35, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.3);
+      t += 0.4;
+    }
+    if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]);
+  }
+  function showBanner(msg) {
+    $("bannerText").textContent = msg;
+    $("banner").classList.add("show");
+  }
+  $("bannerClose").addEventListener("click", function () { $("banner").classList.remove("show"); });
+  function notify(msg) {
+    try {
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification("Tatkal Ready", { body: msg });
+      }
+    } catch (e) {}
+  }
+  function fireAlert(key, msg, beeps) {
+    if (state.firedAlerts[key]) return;
+    state.firedAlerts[key] = true;
+    save();
+    beep(beeps);
+    showBanner(msg);
+    notify(msg);
+  }
+  $("testSound").addEventListener("click", function () { beep(3); toast("That's the alert sound"); });
+  $("enableNotif").addEventListener("click", function () {
+    if (!("Notification" in window)) { toast("Notifications not supported here"); return; }
+    Notification.requestPermission().then(function (p) {
+      toast(p === "granted" ? "Notifications enabled" : "Notifications not allowed");
+      updateNotifBtn();
+    });
+  });
+  function updateNotifBtn() {
+    var b = $("enableNotif");
+    if (!("Notification" in window)) { b.style.display = "none"; return; }
+    if (Notification.permission === "granted") { b.textContent = "✓ Notifications on"; b.disabled = true; }
+  }
+
+  // ---------- Countdown loop ----------
+  function tick() {
+    var now = Date.now();
+    $("nowIst").textContent = "Now (IST): " + fmtIST(now, true);
+    var op = tatkalOpening();
+    var clock = $("cdClock"), status = $("cdStatus"), target = $("cdTarget");
+    clock.classList.remove("urgent");
+    if (!op) {
+      clock.textContent = "--:--:--";
+      target.textContent = "Enter a journey date and class below.";
+      status.className = "status-pill";
+      status.textContent = "Waiting for trip details";
+      return;
+    }
+    var label = state.trip.quota + " · " + state.trip.cls + (op.ac ? " (AC)" : " (Non-AC)");
+    target.textContent = label + " opens " + fmtIST(op.ms, false) + ", " + op.hourIST + ":00 AM IST";
+    var diff = op.ms - now;
+    var key = String(op.ms);
+
+    if (diff > 0) {
+      var total = Math.ceil(diff / 1000);
+      var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+      clock.textContent = (h > 99 ? h : pad(h)) + ":" + pad(m) + ":" + pad(s);
+      if (diff <= 60 * 1000) {
+        clock.classList.add("urgent");
+        status.className = "status-pill warn";
+        status.textContent = "Under 1 minute — be on the booking page";
+        fireAlert(key + ":1", "⏰ 1 minute to Tatkal opening! Have your train and passengers ready.", 5);
+      } else if (diff <= 5 * 60 * 1000) {
+        status.className = "status-pill warn";
+        status.textContent = "Under 5 minutes — log in to IRCTC now";
+        fireAlert(key + ":5", "⏰ 5 minutes to Tatkal opening! Log in to IRCTC now.", 3);
+      } else {
+        status.className = "status-pill";
+        status.textContent = h >= 24 ? "More than a day to go" : "Counting down";
+      }
+    } else {
+      var since = -diff;
+      if (since < 60 * 60 * 1000) {
+        clock.textContent = "00:00:00";
+        status.className = "status-pill go";
+        status.textContent = "Tatkal is OPEN — book now";
+        fireAlert(key + ":0", "✅ Tatkal booking is open now!", 2);
+      } else {
+        clock.textContent = "00:00:00";
+        status.className = "status-pill past";
+        status.textContent = "Opening time has passed";
+      }
+    }
+  }
+
+  // ---------- Misc buttons ----------
+  $("openIrctc").addEventListener("click", function () {
+    window.open("https://www.irctc.co.in", "_blank", "noopener,noreferrer");
+  });
+  $("clearAll").addEventListener("click", function () {
+    if (!confirm("Delete all trip details, passengers and checklist progress from this browser?")) return;
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    state = defaultState();
+    document.querySelectorAll("[data-trip]").forEach(function (el) {
+      el.value = state.trip[el.getAttribute("data-trip")] || "";
+    });
+    $("quota").value = "Tatkal";
+    renderPax();
+    renderChecks();
+    tick();
+    toast("All data cleared");
+  });
+
+  // ---------- Init ----------
+  renderPax();
+  renderChecks();
+  updateNotifBtn();
+  tick();
+  // Align ticks to the second boundary for a steady display.
+  setTimeout(function () { tick(); setInterval(tick, 250); }, 1000 - (Date.now() % 1000));
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
+})();
+</script>
+</body>
+</html>
