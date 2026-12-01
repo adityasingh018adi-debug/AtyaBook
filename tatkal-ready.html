@@ -34,11 +34,16 @@
     background: var(--navy); color: #fff; padding: 14px 16px;
     position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,.18);
   }
-  header .row { max-width: 820px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  header .row { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   header h1 { margin: 0; font-size: 1.3rem; letter-spacing: .2px; }
   header small { display: block; opacity: .82; font-size: .78rem; }
   header .mode { font-size: .72rem; background: rgba(255,255,255,.15); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
-  main { max-width: 820px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+  main { max-width: 1180px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+  /* Desktop dashboard layout: panels flow into 2–3 columns on wider screens. */
+  .panels { display: grid; gap: 16px; align-items: start; }
+  @media (min-width: 900px) { .panels { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1300px) { .panels { grid-template-columns: 1fr 1fr 1fr; } }
+  @media (min-width: 900px) { .countdown .clock { font-size: 4rem; } main { padding: 20px; } }
   section.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
   section.card > h2 { margin: 0 0 12px; font-size: 1.1rem; color: var(--navy); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
@@ -83,7 +88,7 @@
   .now-ist { margin-top: 8px; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
   /* Banner */
-  #banner { display: none; position: fixed; left: 12px; right: 12px; top: 76px; z-index: 20; max-width: 796px; margin: 0 auto;
+  #banner { display: none; position: fixed; left: 12px; right: 12px; top: 76px; z-index: 20; max-width: 1156px; margin: 0 auto;
     background: var(--amber-soft); color: var(--amber); border: 2px solid var(--amber); border-radius: var(--radius);
     padding: 14px 16px; font-weight: 700; font-size: 1.02rem; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
   #banner.show { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
@@ -200,6 +205,8 @@
   </section>
 
   <button type="button" class="btn-primary btn-big" id="openIrctc">Open IRCTC ↗</button>
+
+  <div class="panels">
 
   <!-- Trip -->
   <section class="card" aria-labelledby="tripTitle">
@@ -336,6 +343,8 @@
     </div>
     <div class="actions" style="margin-top:12px"><button type="button" class="btn-danger" id="clearAll">🗑 Clear all data</button></div>
   </section>
+
+  </div>
 
 </main>
 
