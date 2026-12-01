@@ -1,0 +1,75 @@
+{
+  "at": "2026-12-01T21:17:11.146Z",
+  "results": [
+    {
+      "name": "first-run: create administrator",
+      "ok": true,
+      "ms": 1166
+    },
+    {
+      "name": "IRCTC ID: add + authorize sandbox account",
+      "ok": true,
+      "ms": 896
+    },
+    {
+      "name": "Payment: save method",
+      "ok": true,
+      "ms": 776
+    },
+    {
+      "name": "New Ticket: search, select train, availability, save",
+      "ok": true,
+      "ms": 3342
+    },
+    {
+      "name": "New Ticket: validation blocks bad input",
+      "ok": true,
+      "ms": 2183
+    },
+    {
+      "name": "Book Tickets: list, duplicate, delete",
+      "ok": true,
+      "ms": 1185
+    },
+    {
+      "name": "Launch: full sandbox workflow (verification → payment approval → PNR)",
+      "ok": true,
+      "ms": 4897
+    },
+    {
+      "name": "History: booking saved, search works",
+      "ok": true,
+      "ms": 1363
+    },
+    {
+      "name": "Payment: transaction recorded with separate refund status",
+      "ok": true,
+      "ms": 801
+    },
+    {
+      "name": "Tokens screen",
+      "ok": true,
+      "ms": 465
+    },
+    {
+      "name": "Settings dropdown + preferences + network",
+      "ok": true,
+      "ms": 1493
+    },
+    {
+      "name": "DRAGON menu: about/version, logs, backups",
+      "ok": true,
+      "ms": 858
+    },
+    {
+      "name": "Lock and log back in; wrong password rejected",
+      "ok": true,
+      "ms": 660
+    },
+    {
+      "name": "data persisted encrypted on disk and reopens after restart",
+      "ok": true,
+      "ms": 1225
+    }
+  ]
+}
