@@ -3,153 +3,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b3d91">
+<meta name="theme-color" content="#0b2a5b">
 <title>Tatkal Ready</title>
 <style>
   :root {
-    --blue: #0b3d91;
-    --blue-dark: #082c6a;
-    --blue-soft: #e8eef9;
-    --bg: #f4f6fa;
+    --navy: #0b2a5b;
+    --navy-dark: #081f44;
+    --blue: #1456b8;
+    --blue-soft: #e9f0fb;
+    --bg: #f3f5fa;
     --card: #ffffff;
-    --text: #1a2233;
+    --text: #15203a;
     --muted: #5b6577;
     --border: #d6dce8;
     --green: #1b7f3b;
     --green-soft: #e6f4ea;
     --red: #b3261e;
     --red-soft: #fdecea;
-    --amber: #a15c00;
+    --amber: #92590a;
     --amber-soft: #fff4e0;
     --radius: 12px;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
+    margin: 0; background: var(--bg); color: var(--text);
     font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   }
   header {
-    background: var(--blue);
-    color: #fff;
-    padding: 14px 16px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+    background: var(--navy); color: #fff; padding: 14px 16px;
+    position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 8px rgba(0,0,0,.18);
   }
-  header .row { max-width: 760px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  header .row { max-width: 820px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   header h1 { margin: 0; font-size: 1.3rem; letter-spacing: .2px; }
-  header small { display: block; opacity: .8; font-size: .8rem; }
-  main { max-width: 760px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
-  section.card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-  }
-  section.card > h2 {
-    margin: 0 0 12px;
-    font-size: 1.1rem;
-    color: var(--blue);
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  }
+  header small { display: block; opacity: .82; font-size: .78rem; }
+  header .mode { font-size: .72rem; background: rgba(255,255,255,.15); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  main { max-width: 820px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+  section.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+  section.card > h2 { margin: 0 0 12px; font-size: 1.1rem; color: var(--navy); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .grid { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
   .grid .full { grid-column: 1 / -1; }
-  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
-  label { display: block; font-size: .85rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-  input, select {
-    width: 100%;
-    min-height: 48px;
-    font-size: 1rem;
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: #fff;
-    color: var(--text);
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  label { display: block; font-size: .82rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  input, select, textarea {
+    width: 100%; min-height: 46px; font-size: 1rem; padding: 10px 12px;
+    border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text); font-family: inherit;
   }
-  input:focus, select:focus { outline: 3px solid rgba(11,61,145,.25); border-color: var(--blue); }
+  textarea { min-height: 64px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid rgba(20,86,184,.22); border-color: var(--blue); }
   .with-copy { display: flex; gap: 6px; }
   .with-copy input, .with-copy select { flex: 1; min-width: 0; }
-  button {
-    font: inherit;
-    font-weight: 600;
-    min-height: 48px;
-    padding: 10px 16px;
-    border-radius: 10px;
-    border: 1px solid transparent;
-    cursor: pointer;
-    touch-action: manipulation;
-  }
+  button { font: inherit; font-weight: 600; min-height: 46px; padding: 10px 16px; border-radius: 10px; border: 1px solid transparent; cursor: pointer; touch-action: manipulation; }
   .btn-primary { background: var(--blue); color: #fff; }
-  .btn-primary:active { background: var(--blue-dark); }
+  .btn-primary:active { background: var(--navy); }
   .btn-outline { background: #fff; color: var(--blue); border-color: var(--blue); }
+  .btn-ghost { background: var(--blue-soft); color: var(--navy); }
   .btn-danger { background: #fff; color: var(--red); border-color: var(--red); }
-  .btn-copy {
-    background: var(--blue-soft); color: var(--blue);
-    min-width: 72px; padding: 8px 10px; font-size: .9rem;
-  }
+  .btn-copy { background: var(--blue-soft); color: var(--navy); min-width: 70px; padding: 8px 10px; font-size: .9rem; }
   .btn-copy.done { background: var(--green-soft); color: var(--green); }
-  .btn-big { width: 100%; font-size: 1.15rem; min-height: 60px; }
+  .btn-run { width: 100%; font-size: 1.3rem; min-height: 68px; background: var(--green); color: #fff; border: none; letter-spacing: .5px; }
+  .btn-run:active { background: #156030; }
+  .btn-run:disabled { background: #9fb0c6; }
+  .btn-big { width: 100%; font-size: 1.1rem; min-height: 56px; }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .actions > * { flex: 1 1 180px; }
+  .actions > * { flex: 1 1 170px; }
+  .muted { color: var(--muted); font-size: .85rem; }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .75rem; font-weight: 700; }
 
   /* Countdown */
   .countdown { text-align: center; }
   .countdown .target { color: var(--muted); font-size: .95rem; margin-bottom: 8px; }
-  .clock {
-    font-variant-numeric: tabular-nums;
-    font-size: clamp(2.4rem, 11vw, 4.2rem);
-    font-weight: 800;
-    color: var(--blue);
-    letter-spacing: 1px;
-    line-height: 1.1;
-  }
-  .clock-labels { display: flex; justify-content: center; gap: clamp(18px, 7vw, 48px); color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
-  .status-pill { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: .9rem; background: var(--blue-soft); color: var(--blue); }
+  .clock { font-variant-numeric: tabular-nums; font-size: clamp(2.3rem, 11vw, 4rem); font-weight: 800; color: var(--navy); letter-spacing: 1px; line-height: 1.1; }
+  .clock.urgent { color: var(--red); }
+  .clock-labels { display: flex; justify-content: center; gap: clamp(18px, 7vw, 46px); color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; }
+  .status-pill { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 999px; font-weight: 600; font-size: .9rem; background: var(--blue-soft); color: var(--navy); }
   .status-pill.warn { background: var(--amber-soft); color: var(--amber); }
   .status-pill.go { background: var(--green-soft); color: var(--green); }
   .status-pill.past { background: var(--red-soft); color: var(--red); }
   .now-ist { margin-top: 8px; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .clock.urgent { color: var(--red); }
 
-  /* Alert banner */
-  #banner {
-    display: none;
-    position: fixed; left: 12px; right: 12px; top: 74px; z-index: 20;
-    max-width: 736px; margin: 0 auto;
-    background: var(--amber-soft); color: var(--amber);
-    border: 2px solid var(--amber); border-radius: var(--radius);
-    padding: 14px 16px; font-weight: 700; font-size: 1.05rem;
-    box-shadow: 0 6px 20px rgba(0,0,0,.2);
-  }
+  /* Banner */
+  #banner { display: none; position: fixed; left: 12px; right: 12px; top: 76px; z-index: 20; max-width: 796px; margin: 0 auto;
+    background: var(--amber-soft); color: var(--amber); border: 2px solid var(--amber); border-radius: var(--radius);
+    padding: 14px 16px; font-weight: 700; font-size: 1.02rem; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
   #banner.show { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
-  #banner button { min-height: 40px; background: var(--amber); color: #fff; }
+  #banner button { min-height: 38px; background: var(--amber); color: #fff; }
 
-  /* Passengers */
-  .pax { border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 12px; background: #fbfcfe; }
-  .pax-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .pax-head strong { color: var(--blue); }
-  .pax-head button { min-height: 40px; padding: 6px 12px; font-size: .9rem; }
+  /* RUN workflow */
+  .steps { display: grid; gap: 6px; margin: 12px 0; }
+  .step { display: flex; align-items: center; gap: 10px; font-size: .92rem; padding: 7px 10px; border-radius: 8px; background: #f7f9fc; }
+  .step .dot { width: 12px; height: 12px; border-radius: 50%; background: #c3cbd9; flex: 0 0 12px; }
+  .step.active { background: var(--blue-soft); }
+  .step.active .dot { background: var(--blue); box-shadow: 0 0 0 3px rgba(20,86,184,.2); }
+  .step.done .dot { background: var(--green); }
+  .step.done { color: var(--green); }
+  .step.blocked .dot { background: var(--amber); }
+  .step.fail .dot { background: var(--red); }
+  .log { background: #0e1b33; color: #cfe0ff; border-radius: 10px; padding: 10px 12px; font: .82rem/1.5 ui-monospace, Menlo, Consolas, monospace; max-height: 170px; overflow: auto; white-space: pre-wrap; }
+  .log:empty::before { content: "Activity log — click RUN to begin."; color: #8aa0c8; }
+  .sandbox-note { background: var(--amber-soft); color: var(--amber); border-radius: 8px; padding: 8px 12px; font-size: .82rem; font-weight: 600; margin-top: 10px; }
+  .switch { display: flex; align-items: center; gap: 10px; font-size: .9rem; font-weight: 600; color: var(--muted); }
+  .switch input { width: 24px; height: 24px; min-height: 0; flex: 0 0 24px; accent-color: var(--blue); }
+
+  /* Quick-copy booking order */
+  #quickCopy { display: none; margin-top: 12px; }
+  #quickCopy.show { display: block; }
+  .qc-group { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+  .qc-group h4 { margin: 0; padding: 8px 12px; background: var(--blue-soft); color: var(--navy); font-size: .9rem; }
+  .qc-row { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--border); }
+  .qc-row .lab { flex: 0 0 38%; color: var(--muted); font-size: .82rem; font-weight: 600; }
+  .qc-row .val { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+  /* Profiles */
+  .profile { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; background: #fbfcfe; display: flex; gap: 10px; align-items: flex-start; }
+  .profile.sel { border-color: var(--blue); background: var(--blue-soft); }
+  .profile .selbox { width: 24px; height: 24px; min-height: 0; flex: 0 0 24px; margin-top: 2px; accent-color: var(--blue); }
+  .profile .body { flex: 1; min-width: 0; }
+  .profile .nm { font-weight: 700; color: var(--navy); }
+  .profile .meta { font-size: .82rem; color: var(--muted); margin-top: 2px; overflow-wrap: anywhere; }
+  .profile .pbtns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .profile .pbtns button { min-height: 36px; padding: 5px 10px; font-size: .82rem; }
+  .selcount { font-size: .8rem; }
+  .combo-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--blue-soft); color: var(--navy); border: 1px solid var(--border); border-radius: 999px; padding: 6px 6px 6px 12px; font-size: .85rem; font-weight: 600; }
+  .chip button { min-height: 28px; padding: 2px 8px; font-size: .8rem; border-radius: 999px; }
+  .chip .load { background: var(--blue); color: #fff; }
+  .chip .del { background: transparent; color: var(--red); border: none; }
 
   /* Checklist */
-  .check { display: flex; align-items: center; gap: 12px; padding: 12px 6px; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 1rem; }
+  .check { display: flex; align-items: center; gap: 12px; padding: 11px 6px; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 1rem; }
   .check:last-child { border-bottom: 0; }
   .check input { width: 26px; height: 26px; min-height: 0; flex: 0 0 26px; accent-color: var(--blue); }
   .check.done span { color: var(--green); text-decoration: line-through; }
   .progress { height: 8px; background: var(--blue-soft); border-radius: 99px; overflow: hidden; margin-bottom: 8px; }
   .progress > div { height: 100%; background: var(--green); width: 0; transition: width .25s; }
-  .muted { color: var(--muted); font-size: .85rem; }
-  .note { background: var(--blue-soft); border-radius: 10px; padding: 10px 12px; font-size: .88rem; color: var(--blue-dark); }
-  footer { max-width: 760px; margin: 0 auto; padding: 4px 16px 32px; color: var(--muted); font-size: .8rem; text-align: center; }
-  .toast {
-    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-    background: var(--text); color: #fff; padding: 10px 16px; border-radius: 10px;
-    font-size: .9rem; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 30;
+
+  /* History */
+  .hist { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+  .hist .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .hist .pnr { font-weight: 800; color: var(--navy); font-size: 1.05rem; letter-spacing: .5px; }
+  .st-Confirmed { background: var(--green-soft); color: var(--green); }
+  .st-RAC { background: #e8f0ff; color: var(--blue); }
+  .st-Waitlisted { background: var(--amber-soft); color: var(--amber); }
+  .st-Failed, .st-Cancelled { background: var(--red-soft); color: var(--red); }
+  .st-Other { background: var(--blue-soft); color: var(--navy); }
+  .hist .meta { font-size: .85rem; color: var(--muted); margin-top: 4px; overflow-wrap: anywhere; }
+  .hist .hbtns { display: flex; gap: 6px; margin-top: 8px; }
+  .hist .hbtns button { min-height: 36px; padding: 5px 10px; font-size: .82rem; }
+
+  .note { background: var(--blue-soft); border-radius: 10px; padding: 10px 12px; font-size: .86rem; color: var(--navy); }
+  footer { max-width: 820px; margin: 0 auto; padding: 4px 16px 32px; color: var(--muted); font-size: .78rem; text-align: center; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: .9rem; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 30; max-width: 90%; text-align: center; }
+  .toast.show { opacity: .96; }
+
+  /* Print (used for ticket PDF) */
+  #printArea { display: none; }
+  @media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea { display: block; position: absolute; inset: 0; padding: 24px; color: #000; }
+    #printArea h2 { color: var(--navy); border-bottom: 2px solid var(--navy); padding-bottom: 6px; }
+    #printArea table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    #printArea td, #printArea th { border: 1px solid #888; padding: 6px 8px; text-align: left; font-size: 13px; }
+    #printArea .pnrbig { font-size: 20px; font-weight: 800; letter-spacing: 1px; }
   }
-  .toast.show { opacity: .95; }
 </style>
 </head>
 <body>
@@ -158,8 +175,9 @@
   <div class="row">
     <div>
       <h1>🚆 Tatkal Ready</h1>
-      <small>Personal prep &amp; timing tool — book manually on IRCTC</small>
+      <small>Prep &amp; one-click workflow — you book manually on IRCTC</small>
     </div>
+    <span class="mode" id="modeTag">Prep mode</span>
   </div>
 </header>
 
@@ -183,9 +201,9 @@
 
   <button type="button" class="btn-primary btn-big" id="openIrctc">Open IRCTC ↗</button>
 
-  <!-- Trip card -->
+  <!-- Trip -->
   <section class="card" aria-labelledby="tripTitle">
-    <h2 id="tripTitle">Trip</h2>
+    <h2 id="tripTitle">Booking dashboard</h2>
     <div class="grid">
       <div>
         <label for="from">From station</label>
@@ -200,7 +218,7 @@
         <input id="date" data-trip="date" type="date">
       </div>
       <div>
-        <label for="cls">Class</label>
+        <label for="cls">Travel class</label>
         <select id="cls" data-trip="cls">
           <option value="">Select class</option>
           <option value="1A">1A — First AC</option>
@@ -222,20 +240,69 @@
         <select id="quota" data-trip="quota">
           <option value="Tatkal">Tatkal</option>
           <option value="Premium Tatkal">Premium Tatkal</option>
+          <option value="General">General</option>
         </select>
       </div>
       <div>
         <label for="backup">Backup train</label>
-        <div class="with-copy"><input id="backup" data-trip="backup" placeholder="e.g. 12904 Golden Temple Mail" autocomplete="off"><button type="button" class="btn-copy" data-copy-from="backup">Copy</button></div>
+        <div class="with-copy"><input id="backup" data-trip="backup" placeholder="e.g. 12904 Golden Temple" autocomplete="off"><button type="button" class="btn-copy" data-copy-from="backup">Copy</button></div>
       </div>
     </div>
   </section>
 
-  <!-- Passengers -->
-  <section class="card" aria-labelledby="paxTitle">
-    <h2 id="paxTitle">Passengers <span class="muted" id="paxCount"></span></h2>
-    <div id="paxList"></div>
-    <button type="button" class="btn-outline" id="addPax" style="width:100%">+ Add passenger</button>
+  <!-- RUN workflow -->
+  <section class="card" aria-labelledby="runTitle">
+    <h2 id="runTitle">One-click workflow</h2>
+    <button type="button" class="btn-run" id="runBtn">▶ RUN</button>
+    <div class="steps" id="steps"></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div style="margin-top:12px" class="switch">
+      <input type="checkbox" id="sandboxToggle"><label for="sandboxToggle" style="margin:0">Sandbox demo (simulated statuses, no real booking)</label>
+    </div>
+    <div class="sandbox-note" id="sandboxNote" style="display:none">⚠ SANDBOX: statuses below are simulated for testing the interface only. No ticket is booked and no PNR here is real.</div>
+
+    <div id="quickCopy">
+      <h4 style="color:var(--navy);margin:14px 0 6px">Copy in booking order → paste into IRCTC</h4>
+      <div id="qcGroups"></div>
+      <button type="button" class="btn-primary btn-big" id="openIrctc2" style="margin-top:4px">Open IRCTC &amp; book manually ↗</button>
+    </div>
+  </section>
+
+  <!-- Passenger profiles -->
+  <section class="card" aria-labelledby="profTitle">
+    <h2 id="profTitle">Passenger profiles <span class="muted selcount" id="selCount"></span></h2>
+
+    <details id="profForm" style="margin-bottom:12px">
+      <summary style="cursor:pointer;font-weight:600;color:var(--blue);margin-bottom:8px">＋ Add / edit passenger</summary>
+      <div class="grid" style="margin-top:10px">
+        <input type="hidden" id="pfId">
+        <div class="full"><label for="pfName">Full name</label><input id="pfName" placeholder="As on ID card" autocomplete="off"></div>
+        <div><label for="pfAge">Age</label><input id="pfAge" type="number" inputmode="numeric" min="1" max="125" placeholder="e.g. 34"></div>
+        <div><label for="pfGender">Gender</label><select id="pfGender"><option>Male</option><option>Female</option><option>Transgender</option></select></div>
+        <div><label for="pfMobile">Mobile number</label><input id="pfMobile" type="tel" inputmode="numeric" placeholder="10-digit" autocomplete="off"></div>
+        <div><label for="pfEmail">Email</label><input id="pfEmail" type="email" placeholder="name@example.com" autocomplete="off"></div>
+        <div><label for="pfBerth">Berth preference</label><select id="pfBerth"><option>No preference</option><option>Lower</option><option>Middle</option><option>Upper</option><option>Side Lower</option><option>Side Upper</option><option>Window Side</option></select></div>
+        <div><label for="pfCls">Class preference</label><select id="pfCls"><option>No preference</option><option>1A</option><option>EC</option><option>2A</option><option>3A</option><option>3E</option><option>CC</option><option>SL</option><option>2S</option></select></div>
+        <div class="full"><label for="pfId2">ID type</label><select id="pfId2"><option>Aadhaar Card</option><option>PAN Card</option><option>Driving Licence</option><option>Passport</option><option>Voter ID</option><option>Other Govt ID</option></select></div>
+      </div>
+      <div class="actions" style="margin-top:10px">
+        <button type="button" class="btn-primary" id="pfSave">Save passenger</button>
+        <button type="button" class="btn-outline" id="pfCancel">Clear form</button>
+      </div>
+    </details>
+
+    <div id="profList"></div>
+    <p class="muted" id="profEmpty" style="display:none">No saved passengers yet. Use “Add / edit passenger” above. Tick passengers to include them in a booking (up to 4).</p>
+
+    <div style="margin-top:14px">
+      <label style="margin-bottom:6px">Saved combinations</label>
+      <div class="actions">
+        <input id="comboName" placeholder="Name this selection, e.g. Family of 4" autocomplete="off" style="flex:2 1 220px">
+        <button type="button" class="btn-ghost" id="saveCombo" style="flex:1 1 120px">Save combo</button>
+      </div>
+      <div class="combo-chips" id="comboChips"></div>
+      <p class="muted" id="comboEmpty">Select passengers above, name the group, and save it to reuse later.</p>
+    </div>
   </section>
 
   <!-- Checklist -->
@@ -243,33 +310,47 @@
     <h2 id="ckTitle">Pre-booking checklist <span class="muted" id="ckCount"></span></h2>
     <div class="progress"><div id="ckBar"></div></div>
     <div id="checklist"></div>
-    <div class="actions" style="margin-top:10px">
-      <button type="button" class="btn-outline" id="resetChecks">Untick all</button>
+    <div class="actions" style="margin-top:10px"><button type="button" class="btn-outline" id="resetChecks">Untick all</button></div>
+  </section>
+
+  <!-- Booking history -->
+  <section class="card" aria-labelledby="hTitle">
+    <h2 id="hTitle">Booking history <span class="muted" id="histCount"></span></h2>
+    <p class="muted">After you book on IRCTC, log the real result here. Nothing is auto-filled — enter the genuine PNR and status from IRCTC.</p>
+    <div class="grid" style="margin-top:8px">
+      <div><label for="hPnr">PNR</label><input id="hPnr" placeholder="10-digit PNR from IRCTC" autocomplete="off"></div>
+      <div><label for="hStatus">Status</label><select id="hStatus">
+        <option>Confirmed</option><option>RAC</option><option>Waitlisted</option><option>Failed</option><option>Cancelled</option><option>Payment pending</option><option>Refund pending</option>
+      </select></div>
+      <div class="full"><label for="hNote">Coach / berth / note (optional)</label><input id="hNote" placeholder="e.g. B3, berths 21–24" autocomplete="off"></div>
     </div>
+    <div class="actions" style="margin-top:10px"><button type="button" class="btn-primary" id="hAdd">Save to history</button></div>
+    <div id="histList" style="margin-top:14px"></div>
   </section>
 
   <section class="card">
-    <div class="note">
-      Tatkal Ready never logs in to IRCTC, never fills IRCTC forms, never touches captchas and never handles payments.
-      All data stays in this browser's local storage on this device.
+    <div class="note" id="legalNote">
+      Tatkal Ready never logs in to IRCTC, never auto-fills or submits IRCTC forms, never touches captchas and never
+      handles payments or your IP address. It prepares your details so you book manually and fast. All data stays in
+      this browser on this device.
     </div>
-    <div class="actions" style="margin-top:12px">
-      <button type="button" class="btn-danger" id="clearAll">🗑 Clear all data</button>
-    </div>
+    <div class="actions" style="margin-top:12px"><button type="button" class="btn-danger" id="clearAll">🗑 Clear all data</button></div>
   </section>
 
 </main>
 
-<footer>Timings are based on the IRCTC Tatkal rule: opens 1 day before the journey date, 10:00 AM IST for AC classes and 11:00 AM IST for non-AC classes. Always confirm on irctc.co.in.</footer>
+<footer>Tatkal rule used for the countdown: opens 1 day before the journey date, 10:00 AM IST for AC classes and 11:00 AM IST for non-AC. Always confirm on irctc.co.in.</footer>
 
 <div class="toast" id="toast"></div>
+<div id="printArea"></div>
 
 <script>
 (function () {
   "use strict";
 
-  var STORE_KEY = "tatkalReady.v1";
-  var MAX_PAX = 4;
+  var STORE_KEY = "tatkalReady.v2";
+  var OLD_KEY = "tatkalReady.v1";
+  var MAX_SEL = 4;
   var AC_CLASSES = ["1A", "EC", "2A", "3A", "3E", "CC", "EA"];
   var CHECKS = [
     "Logged in to IRCTC 5 minutes early",
@@ -279,195 +360,359 @@
     "Backup train noted",
     "Stable internet connection"
   ];
-
   var $ = function (id) { return document.getElementById(id); };
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function escapeHtml(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 
   // ---------- Storage ----------
   function defaultState() {
     return {
       trip: { from: "", to: "", date: "", cls: "", train: "", quota: "Tatkal", backup: "" },
-      pax: [],
+      profiles: [], combos: [], selected: [],
       checks: CHECKS.map(function () { return false; }),
-      firedAlerts: {}
+      history: [], firedAlerts: {}
     };
+  }
+  function migrateOld(d) {
+    try {
+      var raw = localStorage.getItem(OLD_KEY);
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (s.trip) d.trip = Object.assign(d.trip, s.trip);
+      if (Array.isArray(s.checks)) d.checks = CHECKS.map(function (_, i) { return !!s.checks[i]; });
+      if (Array.isArray(s.pax)) {
+        s.pax.forEach(function (p) {
+          if (!p) return;
+          d.profiles.push({ id: uid(), name: p.name || "", age: p.age || "", gender: p.gender || "Male",
+            mobile: "", email: "", berth: p.berth || "No preference", clsPref: "No preference", idType: p.idType || "Aadhaar Card" });
+        });
+      }
+    } catch (e) {}
   }
   function load() {
     try {
       var raw = localStorage.getItem(STORE_KEY);
-      if (!raw) return defaultState();
-      var s = JSON.parse(raw);
-      var d = defaultState();
+      if (!raw) { var d = defaultState(); migrateOld(d); return d; }
+      var s = JSON.parse(raw); var d2 = defaultState();
       return {
-        trip: Object.assign(d.trip, s.trip || {}),
-        pax: Array.isArray(s.pax) ? s.pax.slice(0, MAX_PAX) : [],
+        trip: Object.assign(d2.trip, s.trip || {}),
+        profiles: Array.isArray(s.profiles) ? s.profiles : [],
+        combos: Array.isArray(s.combos) ? s.combos : [],
+        selected: Array.isArray(s.selected) ? s.selected : [],
         checks: CHECKS.map(function (_, i) { return !!(s.checks && s.checks[i]); }),
+        history: Array.isArray(s.history) ? s.history : [],
         firedAlerts: s.firedAlerts || {}
       };
     } catch (e) { return defaultState(); }
   }
   var state = load();
-  function save() {
-    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
-  }
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
 
   // ---------- Toast & copy ----------
   var toastTimer;
-  function toast(msg) {
-    var t = $("toast");
-    t.textContent = msg;
-    t.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1600);
-  }
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1600); }
   function copyText(text, btn) {
     text = (text || "").trim();
     if (!text) { toast("Nothing to copy"); return; }
     var done = function () {
-      if (btn) {
-        btn.classList.add("done");
-        var old = btn.textContent;
-        btn.textContent = "Copied";
-        setTimeout(function () { btn.classList.remove("done"); btn.textContent = old; }, 1200);
-      }
+      if (btn) { btn.classList.add("done"); var old = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.classList.remove("done"); btn.textContent = old; }, 1100); }
       toast("Copied: " + text);
     };
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
-    } else { fallbackCopy(text); done(); }
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); }); }
+    else { fallbackCopy(text); done(); }
   }
   function fallbackCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
-    document.body.removeChild(ta);
+    var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta);
   }
 
   // ---------- Trip ----------
   document.querySelectorAll("[data-trip]").forEach(function (el) {
     var key = el.getAttribute("data-trip");
     el.value = state.trip[key] || el.value;
-    var handler = function () {
-      state.trip[key] = el.value;
-      if (key === "date" || key === "cls") state.firedAlerts = {};
-      save();
-      tick();
-    };
-    el.addEventListener("input", handler);
-    el.addEventListener("change", handler);
+    var h = function () { state.trip[key] = el.value; if (key === "date" || key === "cls") state.firedAlerts = {}; save(); tick(); };
+    el.addEventListener("input", h); el.addEventListener("change", h);
   });
   document.querySelectorAll("[data-copy-from]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      copyText($(btn.getAttribute("data-copy-from")).value, btn);
-    });
+    btn.addEventListener("click", function () { copyText($(btn.getAttribute("data-copy-from")).value, btn); });
   });
 
-  // ---------- Passengers ----------
-  var PAX_FIELDS = [
-    { key: "name", label: "Full name", type: "text", placeholder: "As on ID card", full: true },
-    { key: "age", label: "Age", type: "number", placeholder: "e.g. 34" },
-    { key: "gender", label: "Gender", type: "select", options: ["Male", "Female", "Transgender"] },
-    { key: "berth", label: "Berth preference", type: "select", options: ["No preference", "Lower", "Middle", "Upper", "Side Lower", "Side Upper", "Window Side"] },
-    { key: "idType", label: "ID type", type: "select", options: ["Aadhaar Card", "PAN Card", "Driving Licence", "Passport", "Voter ID", "Other Govt ID"] }
-  ];
-  function newPax() { return { name: "", age: "", gender: "Male", berth: "No preference", idType: "Aadhaar Card" }; }
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
+  // ---------- Profiles ----------
+  function profById(id) { for (var i = 0; i < state.profiles.length; i++) if (state.profiles[i].id === id) return state.profiles[i]; return null; }
+  function selectedProfiles() { return state.selected.map(profById).filter(Boolean); }
+  function clearForm() { ["pfId", "pfName", "pfAge", "pfMobile", "pfEmail"].forEach(function (id) { $(id).value = ""; }); $("pfGender").value = "Male"; $("pfBerth").value = "No preference"; $("pfCls").value = "No preference"; $("pfId2").value = "Aadhaar Card"; }
+  $("pfCancel").addEventListener("click", clearForm);
+  $("pfSave").addEventListener("click", function () {
+    var name = $("pfName").value.trim();
+    if (!name) { toast("Enter a name"); $("pfName").focus(); return; }
+    var rec = { name: name, age: $("pfAge").value.trim(), gender: $("pfGender").value, mobile: $("pfMobile").value.trim(),
+      email: $("pfEmail").value.trim(), berth: $("pfBerth").value, clsPref: $("pfCls").value, idType: $("pfId2").value };
+    var id = $("pfId").value;
+    if (id) { var p = profById(id); if (p) Object.assign(p, rec); toast("Passenger updated"); }
+    else { rec.id = uid(); state.profiles.push(rec); toast("Passenger saved"); }
+    save(); clearForm(); $("profForm").removeAttribute("open"); renderProfiles();
+  });
+  function editProfile(id) {
+    var p = profById(id); if (!p) return;
+    $("pfId").value = p.id; $("pfName").value = p.name; $("pfAge").value = p.age; $("pfGender").value = p.gender;
+    $("pfMobile").value = p.mobile || ""; $("pfEmail").value = p.email || ""; $("pfBerth").value = p.berth;
+    $("pfCls").value = p.clsPref || "No preference"; $("pfId2").value = p.idType;
+    $("profForm").setAttribute("open", ""); $("profForm").scrollIntoView({ behavior: "smooth", block: "center" }); $("pfName").focus();
   }
-  function renderPax() {
-    var list = $("paxList");
-    list.innerHTML = "";
-    state.pax.forEach(function (p, i) {
-      var box = document.createElement("div");
-      box.className = "pax";
-      var html = '<div class="pax-head"><strong>Passenger ' + (i + 1) + '</strong>' +
-        '<button type="button" class="btn-danger" data-remove="' + i + '">Remove</button></div><div class="grid">';
-      PAX_FIELDS.forEach(function (f) {
-        var id = "pax" + i + "_" + f.key;
-        var val = p[f.key] == null ? "" : p[f.key];
-        var control;
-        if (f.type === "select") {
-          control = '<select id="' + id + '" data-pax="' + i + '" data-field="' + f.key + '">' +
-            f.options.map(function (o) {
-              return '<option' + (o === val ? " selected" : "") + '>' + escapeHtml(o) + '</option>';
-            }).join("") + '</select>';
-        } else {
-          control = '<input id="' + id + '" type="' + f.type + '" ' + (f.type === "number" ? 'inputmode="numeric" min="1" max="125" ' : "") +
-            'placeholder="' + escapeHtml(f.placeholder || "") + '" value="' + escapeHtml(val) + '" data-pax="' + i + '" data-field="' + f.key + '" autocomplete="off">';
-        }
-        html += '<div' + (f.full ? ' class="full"' : "") + '><label for="' + id + '">' + f.label + '</label>' +
-          '<div class="with-copy">' + control + '<button type="button" class="btn-copy" data-copy-pax="' + id + '">Copy</button></div></div>';
-      });
-      html += "</div>";
-      box.innerHTML = html;
+  function toggleSelect(id) {
+    var i = state.selected.indexOf(id);
+    if (i === -1) { if (state.selected.length >= MAX_SEL) { toast("Up to 4 passengers per booking"); renderProfiles(); return; } state.selected.push(id); }
+    else state.selected.splice(i, 1);
+    save(); renderProfiles();
+  }
+  function renderProfiles() {
+    var list = $("profList"); list.innerHTML = "";
+    state.profiles.forEach(function (p) {
+      var sel = state.selected.indexOf(p.id) !== -1;
+      var box = document.createElement("div"); box.className = "profile" + (sel ? " sel" : "");
+      var meta = [p.age && (p.age + "y"), p.gender, p.berth !== "No preference" ? p.berth : null, p.idType, p.mobile, p.email].filter(Boolean).join(" · ");
+      box.innerHTML =
+        '<input type="checkbox" class="selbox" ' + (sel ? "checked" : "") + ' aria-label="Select ' + escapeHtml(p.name) + '" data-sel="' + p.id + '">' +
+        '<div class="body"><div class="nm">' + escapeHtml(p.name) + '</div><div class="meta">' + escapeHtml(meta) + '</div>' +
+        '<div class="pbtns">' +
+          '<button type="button" class="btn-copy" data-copyval="' + encodeURIComponent(p.name) + '">Copy name</button>' +
+          '<button type="button" class="btn-copy" data-copyval="' + encodeURIComponent(p.age || "") + '">Age</button>' +
+          '<button type="button" class="btn-copy" data-copyval="' + encodeURIComponent(p.mobile || "") + '">Mobile</button>' +
+          '<button type="button" class="btn-ghost" data-edit="' + p.id + '">Edit</button>' +
+          '<button type="button" class="btn-danger" data-del="' + p.id + '">Delete</button>' +
+        '</div></div>';
       list.appendChild(box);
     });
-    $("paxCount").textContent = state.pax.length + " / " + MAX_PAX;
-    $("addPax").disabled = state.pax.length >= MAX_PAX;
-    $("addPax").textContent = state.pax.length >= MAX_PAX ? "Maximum 4 passengers per Tatkal ticket" : "+ Add passenger";
+    $("profEmpty").style.display = state.profiles.length ? "none" : "block";
+    $("selCount").textContent = state.selected.length ? "(" + state.selected.length + "/4 selected)" : "";
+    renderCombos();
   }
-  $("paxList").addEventListener("input", onPaxEdit);
-  $("paxList").addEventListener("change", onPaxEdit);
-  function onPaxEdit(e) {
-    var el = e.target;
-    if (!el.hasAttribute("data-pax")) return;
-    state.pax[+el.getAttribute("data-pax")][el.getAttribute("data-field")] = el.value;
-    save();
-  }
-  $("paxList").addEventListener("click", function (e) {
+  $("profList").addEventListener("click", function (e) {
     var t = e.target;
-    if (t.hasAttribute("data-copy-pax")) {
-      copyText($(t.getAttribute("data-copy-pax")).value, t);
-    } else if (t.hasAttribute("data-remove")) {
-      var i = +t.getAttribute("data-remove");
-      var name = state.pax[i].name || ("Passenger " + (i + 1));
-      if (confirm("Remove " + name + "?")) {
-        state.pax.splice(i, 1);
-        save();
-        renderPax();
+    if (t.hasAttribute("data-sel")) toggleSelect(t.getAttribute("data-sel"));
+    else if (t.hasAttribute("data-edit")) editProfile(t.getAttribute("data-edit"));
+    else if (t.hasAttribute("data-del")) {
+      var id = t.getAttribute("data-del"), p = profById(id);
+      if (confirm("Delete " + (p ? p.name : "this passenger") + "?")) {
+        state.profiles = state.profiles.filter(function (x) { return x.id !== id; });
+        state.selected = state.selected.filter(function (x) { return x !== id; });
+        state.combos.forEach(function (c) { c.profileIds = c.profileIds.filter(function (x) { return x !== id; }); });
+        save(); renderProfiles();
       }
-    }
+    } else if (t.hasAttribute("data-copyval")) copyText(decodeURIComponent(t.getAttribute("data-copyval")), t);
   });
-  $("addPax").addEventListener("click", function () {
-    if (state.pax.length >= MAX_PAX) return;
-    state.pax.push(newPax());
-    save();
-    renderPax();
-    var first = $("pax" + (state.pax.length - 1) + "_name");
-    if (first) first.focus();
+
+  // ---------- Combos ----------
+  $("saveCombo").addEventListener("click", function () {
+    if (!state.selected.length) { toast("Select passengers first"); return; }
+    var name = $("comboName").value.trim() || ("Group of " + state.selected.length);
+    state.combos.push({ id: uid(), name: name, profileIds: state.selected.slice() });
+    $("comboName").value = ""; save(); renderCombos(); toast("Combination saved");
+  });
+  function renderCombos() {
+    var wrap = $("comboChips"); wrap.innerHTML = "";
+    state.combos.forEach(function (c) {
+      var valid = c.profileIds.filter(function (id) { return profById(id); });
+      var chip = document.createElement("span"); chip.className = "chip";
+      chip.innerHTML = escapeHtml(c.name) + ' <span class="muted">(' + valid.length + ')</span>' +
+        '<button type="button" class="load" data-combo="' + c.id + '">Load</button>' +
+        '<button type="button" class="del" data-combodel="' + c.id + '" aria-label="Delete combination">✕</button>';
+      wrap.appendChild(chip);
+    });
+    $("comboEmpty").style.display = state.combos.length ? "none" : "block";
+  }
+  $("comboChips").addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.hasAttribute("data-combo")) {
+      var c = state.combos.filter(function (x) { return x.id === t.getAttribute("data-combo"); })[0];
+      if (!c) return;
+      state.selected = c.profileIds.filter(function (id) { return profById(id); }).slice(0, MAX_SEL);
+      save(); renderProfiles(); toast("Loaded " + c.name);
+    } else if (t.hasAttribute("data-combodel")) {
+      state.combos = state.combos.filter(function (x) { return x.id !== t.getAttribute("data-combodel"); });
+      save(); renderCombos();
+    }
   });
 
   // ---------- Checklist ----------
   function renderChecks() {
-    var wrap = $("checklist");
-    wrap.innerHTML = "";
+    var wrap = $("checklist"); wrap.innerHTML = "";
     CHECKS.forEach(function (text, i) {
-      var lab = document.createElement("label");
-      lab.className = "check" + (state.checks[i] ? " done" : "");
+      var lab = document.createElement("label"); lab.className = "check" + (state.checks[i] ? " done" : "");
       lab.innerHTML = '<input type="checkbox"' + (state.checks[i] ? " checked" : "") + '><span>' + escapeHtml(text) + '</span>';
-      lab.querySelector("input").addEventListener("change", function (e) {
-        state.checks[i] = e.target.checked;
-        save();
-        renderChecks();
-      });
+      lab.querySelector("input").addEventListener("change", function (e) { state.checks[i] = e.target.checked; save(); renderChecks(); });
       wrap.appendChild(lab);
     });
     var n = state.checks.filter(Boolean).length;
     $("ckCount").textContent = n + " / " + CHECKS.length;
     $("ckBar").style.width = (n / CHECKS.length * 100) + "%";
   }
-  $("resetChecks").addEventListener("click", function () {
-    state.checks = CHECKS.map(function () { return false; });
-    save();
-    renderChecks();
+  $("resetChecks").addEventListener("click", function () { state.checks = CHECKS.map(function () { return false; }); save(); renderChecks(); });
+
+  // ---------- RUN workflow ----------
+  var STEP_DEFS = [
+    { k: "validate", t: "Validate journey information" },
+    { k: "pax", t: "Prepare selected passenger details" },
+    { k: "checklist", t: "Check pre-booking readiness" },
+    { k: "order", t: "Lay out details in booking order" },
+    { k: "open", t: "Ready — open IRCTC to book manually" }
+  ];
+  function renderSteps(states) {
+    var w = $("steps"); w.innerHTML = "";
+    STEP_DEFS.forEach(function (s) {
+      var cls = states && states[s.k] ? states[s.k] : "";
+      var d = document.createElement("div"); d.className = "step " + cls;
+      d.innerHTML = '<span class="dot"></span><span>' + escapeHtml(s.t) + '</span>';
+      w.appendChild(d);
+    });
+  }
+  function logLine(msg) { var l = $("log"); l.textContent += (l.textContent ? "\n" : "") + msg; l.scrollTop = l.scrollHeight; }
+  function clearLog() { $("log").textContent = ""; }
+  var sandboxMode = false;
+  $("sandboxToggle").addEventListener("change", function (e) {
+    sandboxMode = e.target.checked;
+    $("sandboxNote").style.display = sandboxMode ? "block" : "none";
+    $("modeTag").textContent = sandboxMode ? "Sandbox demo" : "Prep mode";
+    $("runBtn").textContent = sandboxMode ? "▶ RUN (simulated)" : "▶ RUN";
   });
 
-  // ---------- Tatkal time (always IST, whatever the device timezone) ----------
+  function buildQuickCopy() {
+    var groups = $("qcGroups"); groups.innerHTML = "";
+    var t = state.trip;
+    var tripRows = [["From", t.from], ["To", t.to], ["Date", t.date], ["Train", t.train], ["Class", t.cls], ["Quota", t.quota]];
+    groups.appendChild(makeGroup("Journey", tripRows));
+    selectedProfiles().forEach(function (p, i) {
+      groups.appendChild(makeGroup("Passenger " + (i + 1) + " — " + (p.name || ""),
+        [["Name", p.name], ["Age", p.age], ["Gender", p.gender], ["Berth", p.berth], ["ID type", p.idType], ["Mobile", p.mobile], ["Email", p.email]]));
+    });
+    $("quickCopy").classList.add("show");
+  }
+  function makeGroup(title, rows) {
+    var g = document.createElement("div"); g.className = "qc-group";
+    var html = '<h4>' + escapeHtml(title) + '</h4>';
+    rows.forEach(function (r) {
+      var val = (r[1] == null ? "" : String(r[1])).trim();
+      html += '<div class="qc-row"><span class="lab">' + escapeHtml(r[0]) + '</span><span class="val">' + (val ? escapeHtml(val) : '<span class="muted">—</span>') + '</span>' +
+        '<button type="button" class="btn-copy" data-copyval="' + encodeURIComponent(val) + '"' + (val ? "" : " disabled") + '>Copy</button></div>';
+    });
+    g.innerHTML = html;
+    g.addEventListener("click", function (e) { if (e.target.hasAttribute("data-copyval")) copyText(decodeURIComponent(e.target.getAttribute("data-copyval")), e.target); });
+    return g;
+  }
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  var running = false;
+  $("runBtn").addEventListener("click", runWorkflow);
+  async function runWorkflow() {
+    if (running) return; running = true; $("runBtn").disabled = true;
+    clearLog(); $("quickCopy").classList.remove("show");
+    var st = {}; renderSteps(st);
+    logLine(sandboxMode ? "RUN started — SANDBOX (simulated)." : "RUN started — preparing for manual booking.");
+
+    // Step 1: validate
+    st.validate = "active"; renderSteps(st); await sleep(250);
+    var t = state.trip, miss = [];
+    if (!t.from) miss.push("From"); if (!t.to) miss.push("To"); if (!t.date) miss.push("Date");
+    if (!t.cls) miss.push("Class"); if (!t.train) miss.push("Train");
+    if (miss.length) { st.validate = "fail"; renderSteps(st); logLine("✗ Missing: " + miss.join(", ") + ". Fill the dashboard and run again."); finish(); return; }
+    logLine("✓ Journey valid: " + t.train + " · " + t.from + "→" + t.to + " · " + t.date + " · " + t.cls + " · " + t.quota); st.validate = "done"; renderSteps(st);
+
+    // Step 2: passengers
+    st.pax = "active"; renderSteps(st); await sleep(250);
+    var pax = selectedProfiles();
+    if (!pax.length) { st.pax = "fail"; renderSteps(st); logLine("✗ No passengers selected. Tick 1–4 in Passenger profiles."); finish(); return; }
+    logLine("✓ " + pax.length + " passenger(s) ready: " + pax.map(function (p) { return p.name; }).join(", ")); st.pax = "done"; renderSteps(st);
+
+    // Step 3: checklist
+    st.checklist = "active"; renderSteps(st); await sleep(250);
+    var left = CHECKS.filter(function (_, i) { return !state.checks[i]; });
+    if (left.length) { st.checklist = "blocked"; renderSteps(st); logLine("⚠ Checklist not complete (" + left.length + " left): " + left.join("; ")); }
+    else { st.checklist = "done"; renderSteps(st); logLine("✓ Pre-booking checklist complete."); }
+
+    // Step 4: booking order
+    st.order = "active"; renderSteps(st); await sleep(250);
+    buildQuickCopy(); logLine("✓ Details laid out in booking order below — tap Copy on each, paste into IRCTC."); st.order = "done"; renderSteps(st);
+
+    if (sandboxMode) {
+      logLine("");
+      logLine("— SANDBOX simulation (not real) —");
+      var seq = ["Searching", "Availability received", "Passenger details ready", "Verification required (you solve CAPTCHA on IRCTC)", "Payment pending (your authorization)", "Booking processing"];
+      for (var i = 0; i < seq.length; i++) { await sleep(600); logLine("[sim] " + seq[i]); }
+      await sleep(600); logLine("[sim] Simulation ended. No ticket booked. Enter the REAL PNR in Booking history after booking on IRCTC.");
+    }
+
+    // Step 5: open
+    st.open = "active"; renderSteps(st);
+    logLine(sandboxMode ? "Done (simulated). Open IRCTC to book for real." : "Ready. Open IRCTC and book manually using the copy buttons below.");
+    finish();
+    function finish() { running = false; $("runBtn").disabled = false; }
+  }
+  $("openIrctc").addEventListener("click", openIrctc);
+  $("openIrctc2").addEventListener("click", openIrctc);
+  function openIrctc() { window.open("https://www.irctc.co.in", "_blank", "noopener,noreferrer"); }
+
+  // ---------- Booking history ----------
+  function statusClass(s) {
+    if (s === "Confirmed") return "st-Confirmed"; if (s === "RAC") return "st-RAC";
+    if (s === "Waitlisted") return "st-Waitlisted"; if (s === "Failed" || s === "Cancelled") return "st-Failed";
+    return "st-Other";
+  }
+  $("hAdd").addEventListener("click", function () {
+    var pnr = $("hPnr").value.trim();
+    var rec = {
+      id: uid(), when: Date.now(), pnr: pnr, status: $("hStatus").value, note: $("hNote").value.trim(),
+      train: state.trip.train, from: state.trip.from, to: state.trip.to, date: state.trip.date,
+      cls: state.trip.cls, quota: state.trip.quota,
+      passengers: selectedProfiles().map(function (p) { return { name: p.name, age: p.age, gender: p.gender, berth: p.berth }; })
+    };
+    if (!pnr && !confirm("No PNR entered. Save this record anyway?")) return;
+    state.history.unshift(rec); save(); $("hPnr").value = ""; $("hNote").value = ""; renderHistory(); toast("Saved to history");
+  });
+  function renderHistory() {
+    var wrap = $("histList"); wrap.innerHTML = "";
+    state.history.forEach(function (h) {
+      var el = document.createElement("div"); el.className = "hist";
+      var paxNames = (h.passengers || []).map(function (p) { return p.name; }).join(", ");
+      el.innerHTML =
+        '<div class="top"><span class="pnr">' + (h.pnr ? escapeHtml(h.pnr) : "No PNR") + '</span>' +
+        '<span class="pill ' + statusClass(h.status) + '">' + escapeHtml(h.status) + '</span></div>' +
+        '<div class="meta">' + escapeHtml([h.train, (h.from && h.to ? h.from + "→" + h.to : ""), h.date, h.cls, h.quota].filter(Boolean).join(" · ")) +
+        (paxNames ? '<br>Passengers: ' + escapeHtml(paxNames) : "") + (h.note ? '<br>' + escapeHtml(h.note) : "") +
+        '<br><span class="muted">Logged ' + new Date(h.when).toLocaleString() + '</span></div>' +
+        '<div class="hbtns"><button type="button" class="btn-ghost" data-pdf="' + h.id + '">Save PDF</button>' +
+        '<button type="button" class="btn-danger" data-hdel="' + h.id + '">Delete</button></div>';
+      wrap.appendChild(el);
+    });
+    $("histCount").textContent = state.history.length ? "(" + state.history.length + ")" : "";
+  }
+  $("histList").addEventListener("click", function (e) {
+    var t = e.target;
+    if (t.hasAttribute("data-hdel")) {
+      var id = t.getAttribute("data-hdel");
+      if (confirm("Delete this booking record?")) { state.history = state.history.filter(function (x) { return x.id !== id; }); save(); renderHistory(); }
+    } else if (t.hasAttribute("data-pdf")) {
+      var h = state.history.filter(function (x) { return x.id === t.getAttribute("data-pdf"); })[0];
+      if (h) printTicket(h);
+    }
+  });
+  function printTicket(h) {
+    var rows = (h.passengers || []).map(function (p, i) {
+      return "<tr><td>" + (i + 1) + "</td><td>" + escapeHtml(p.name) + "</td><td>" + escapeHtml(p.age || "") + "</td><td>" + escapeHtml(p.gender || "") + "</td><td>" + escapeHtml(p.berth || "") + "</td></tr>";
+    }).join("");
+    $("printArea").innerHTML =
+      "<h2>🚆 Booking Record — Tatkal Ready</h2>" +
+      '<p class="pnrbig">PNR: ' + escapeHtml(h.pnr || "—") + "  &nbsp; Status: " + escapeHtml(h.status) + "</p>" +
+      "<table><tr><th>Train</th><td>" + escapeHtml(h.train || "") + "</td><th>Class</th><td>" + escapeHtml(h.cls || "") + "</td></tr>" +
+      "<tr><th>From</th><td>" + escapeHtml(h.from || "") + "</td><th>To</th><td>" + escapeHtml(h.to || "") + "</td></tr>" +
+      "<tr><th>Date</th><td>" + escapeHtml(h.date || "") + "</td><th>Quota</th><td>" + escapeHtml(h.quota || "") + "</td></tr></table>" +
+      (rows ? "<table><tr><th>#</th><th>Name</th><th>Age</th><th>Gender</th><th>Berth</th></tr>" + rows + "</table>" : "") +
+      (h.note ? "<p>Note: " + escapeHtml(h.note) + "</p>" : "") +
+      '<p style="margin-top:18px;font-size:12px;color:#444">This is a personal record you entered from your IRCTC booking. It is not an official railway ticket. Carry your valid IRCTC e-ticket and ID for travel.</p>';
+    window.print();
+  }
+
+  // ---------- Tatkal time (always IST) ----------
   function isAC(cls) { return AC_CLASSES.indexOf(cls) !== -1; }
   function tatkalOpening() {
     var d = state.trip.date, cls = state.trip.cls;
@@ -475,159 +720,74 @@
     var parts = d.split("-").map(Number);
     if (parts.length !== 3 || parts.some(isNaN)) return null;
     var hourIST = isAC(cls) ? 10 : 11;
-    // One day before journey, hourIST:00 IST == (hourIST - 5):30 UTC on that day.
     var ms = Date.UTC(parts[0], parts[1] - 1, parts[2] - 1, hourIST - 5, -30, 0);
     return { ms: ms, hourIST: hourIST, ac: isAC(cls) };
   }
   function fmtIST(ms, withTime) {
     var opts = { timeZone: "Asia/Kolkata", weekday: "short", day: "numeric", month: "short", year: "numeric" };
     if (withTime) { opts.hour = "2-digit"; opts.minute = "2-digit"; opts.second = "2-digit"; opts.hour12 = true; }
-    try { return new Intl.DateTimeFormat("en-IN", opts).format(new Date(ms)); }
-    catch (e) { return new Date(ms).toString(); }
+    try { return new Intl.DateTimeFormat("en-IN", opts).format(new Date(ms)); } catch (e) { return new Date(ms).toString(); }
   }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
 
   // ---------- Sound & alerts ----------
   var audioCtx = null;
-  function getCtx() {
-    if (!audioCtx) {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (AC) audioCtx = new AC();
-    }
-    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
-    return audioCtx;
-  }
-  // Unlock audio on first interaction (mobile browsers require a gesture).
-  ["click", "touchstart", "keydown"].forEach(function (ev) {
-    document.addEventListener(ev, function unlock() { getCtx(); document.removeEventListener(ev, unlock); }, { once: true });
-  });
+  function getCtx() { if (!audioCtx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); } if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); return audioCtx; }
+  ["click", "touchstart", "keydown"].forEach(function (ev) { document.addEventListener(ev, function unlock() { getCtx(); document.removeEventListener(ev, unlock); }, { once: true }); });
   function beep(times) {
-    var ctx = getCtx();
-    if (!ctx) return;
-    var t = ctx.currentTime + 0.05;
+    var ctx = getCtx(); if (!ctx) return; var t = ctx.currentTime + 0.05;
     for (var i = 0; i < times; i++) {
-      var osc = ctx.createOscillator(), gain = ctx.createGain();
-      osc.type = "square";
-      osc.frequency.value = i % 2 ? 1046 : 880;
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.35, t + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(t);
-      osc.stop(t + 0.3);
-      t += 0.4;
+      var osc = ctx.createOscillator(), gain = ctx.createGain(); osc.type = "square"; osc.frequency.value = i % 2 ? 1046 : 880;
+      gain.gain.setValueAtTime(0.0001, t); gain.gain.exponentialRampToValueAtTime(0.35, t + 0.02); gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+      osc.connect(gain).connect(ctx.destination); osc.start(t); osc.stop(t + 0.3); t += 0.4;
     }
     if (navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]);
   }
-  function showBanner(msg) {
-    $("bannerText").textContent = msg;
-    $("banner").classList.add("show");
-  }
+  function showBanner(msg) { $("bannerText").textContent = msg; $("banner").classList.add("show"); }
   $("bannerClose").addEventListener("click", function () { $("banner").classList.remove("show"); });
-  function notify(msg) {
-    try {
-      if ("Notification" in window && Notification.permission === "granted") {
-        new Notification("Tatkal Ready", { body: msg });
-      }
-    } catch (e) {}
-  }
-  function fireAlert(key, msg, beeps) {
-    if (state.firedAlerts[key]) return;
-    state.firedAlerts[key] = true;
-    save();
-    beep(beeps);
-    showBanner(msg);
-    notify(msg);
-  }
+  function notify(msg) { try { if ("Notification" in window && Notification.permission === "granted") new Notification("Tatkal Ready", { body: msg }); } catch (e) {} }
+  function fireAlert(key, msg, beeps) { if (state.firedAlerts[key]) return; state.firedAlerts[key] = true; save(); beep(beeps); showBanner(msg); notify(msg); }
   $("testSound").addEventListener("click", function () { beep(3); toast("That's the alert sound"); });
   $("enableNotif").addEventListener("click", function () {
     if (!("Notification" in window)) { toast("Notifications not supported here"); return; }
-    Notification.requestPermission().then(function (p) {
-      toast(p === "granted" ? "Notifications enabled" : "Notifications not allowed");
-      updateNotifBtn();
-    });
+    Notification.requestPermission().then(function (p) { toast(p === "granted" ? "Notifications enabled" : "Notifications not allowed"); updateNotifBtn(); });
   });
-  function updateNotifBtn() {
-    var b = $("enableNotif");
-    if (!("Notification" in window)) { b.style.display = "none"; return; }
-    if (Notification.permission === "granted") { b.textContent = "✓ Notifications on"; b.disabled = true; }
-  }
+  function updateNotifBtn() { var b = $("enableNotif"); if (!("Notification" in window)) { b.style.display = "none"; return; } if (Notification.permission === "granted") { b.textContent = "✓ Notifications on"; b.disabled = true; } }
 
   // ---------- Countdown loop ----------
   function tick() {
-    var now = Date.now();
-    $("nowIst").textContent = "Now (IST): " + fmtIST(now, true);
-    var op = tatkalOpening();
-    var clock = $("cdClock"), status = $("cdStatus"), target = $("cdTarget");
+    var now = Date.now(); $("nowIst").textContent = "Now (IST): " + fmtIST(now, true);
+    var op = tatkalOpening(), clock = $("cdClock"), status = $("cdStatus"), target = $("cdTarget");
     clock.classList.remove("urgent");
-    if (!op) {
-      clock.textContent = "--:--:--";
-      target.textContent = "Enter a journey date and class below.";
-      status.className = "status-pill";
-      status.textContent = "Waiting for trip details";
-      return;
-    }
-    var label = state.trip.quota + " · " + state.trip.cls + (op.ac ? " (AC)" : " (Non-AC)");
-    target.textContent = label + " opens " + fmtIST(op.ms, false) + ", " + op.hourIST + ":00 AM IST";
-    var diff = op.ms - now;
-    var key = String(op.ms);
-
+    if (!op) { clock.textContent = "--:--:--"; target.textContent = "Enter a journey date and class below."; status.className = "status-pill"; status.textContent = "Waiting for trip details"; return; }
+    target.textContent = state.trip.quota + " · " + state.trip.cls + (op.ac ? " (AC)" : " (Non-AC)") + " opens " + fmtIST(op.ms, false) + ", " + op.hourIST + ":00 AM IST";
+    var diff = op.ms - now, key = String(op.ms);
     if (diff > 0) {
-      var total = Math.ceil(diff / 1000);
-      var h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
+      var total = Math.ceil(diff / 1000), h = Math.floor(total / 3600), m = Math.floor((total % 3600) / 60), s = total % 60;
       clock.textContent = (h > 99 ? h : pad(h)) + ":" + pad(m) + ":" + pad(s);
-      if (diff <= 60 * 1000) {
-        clock.classList.add("urgent");
-        status.className = "status-pill warn";
-        status.textContent = "Under 1 minute — be on the booking page";
-        fireAlert(key + ":1", "⏰ 1 minute to Tatkal opening! Have your train and passengers ready.", 5);
-      } else if (diff <= 5 * 60 * 1000) {
-        status.className = "status-pill warn";
-        status.textContent = "Under 5 minutes — log in to IRCTC now";
-        fireAlert(key + ":5", "⏰ 5 minutes to Tatkal opening! Log in to IRCTC now.", 3);
-      } else {
-        status.className = "status-pill";
-        status.textContent = h >= 24 ? "More than a day to go" : "Counting down";
-      }
+      if (diff <= 60000) { clock.classList.add("urgent"); status.className = "status-pill warn"; status.textContent = "Under 1 minute — be on the booking page"; fireAlert(key + ":1", "⏰ 1 minute to Tatkal opening! Have your train and passengers ready.", 5); }
+      else if (diff <= 300000) { status.className = "status-pill warn"; status.textContent = "Under 5 minutes — log in to IRCTC now"; fireAlert(key + ":5", "⏰ 5 minutes to Tatkal opening! Log in to IRCTC now.", 3); }
+      else { status.className = "status-pill"; status.textContent = h >= 24 ? "More than a day to go" : "Counting down"; }
     } else {
-      var since = -diff;
-      if (since < 60 * 60 * 1000) {
-        clock.textContent = "00:00:00";
-        status.className = "status-pill go";
-        status.textContent = "Tatkal is OPEN — book now";
-        fireAlert(key + ":0", "✅ Tatkal booking is open now!", 2);
-      } else {
-        clock.textContent = "00:00:00";
-        status.className = "status-pill past";
-        status.textContent = "Opening time has passed";
-      }
+      clock.textContent = "00:00:00";
+      if (-diff < 3600000) { status.className = "status-pill go"; status.textContent = "Tatkal is OPEN — book now"; fireAlert(key + ":0", "✅ Tatkal booking is open now!", 2); }
+      else { status.className = "status-pill past"; status.textContent = "Opening time has passed"; }
     }
   }
 
-  // ---------- Misc buttons ----------
-  $("openIrctc").addEventListener("click", function () {
-    window.open("https://www.irctc.co.in", "_blank", "noopener,noreferrer");
-  });
+  // ---------- Clear ----------
   $("clearAll").addEventListener("click", function () {
-    if (!confirm("Delete all trip details, passengers and checklist progress from this browser?")) return;
-    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    if (!confirm("Delete ALL data (trip, passengers, combos, checklist, history) from this browser?")) return;
+    try { localStorage.removeItem(STORE_KEY); localStorage.removeItem(OLD_KEY); } catch (e) {}
     state = defaultState();
-    document.querySelectorAll("[data-trip]").forEach(function (el) {
-      el.value = state.trip[el.getAttribute("data-trip")] || "";
-    });
+    document.querySelectorAll("[data-trip]").forEach(function (el) { el.value = state.trip[el.getAttribute("data-trip")] || ""; });
     $("quota").value = "Tatkal";
-    renderPax();
-    renderChecks();
-    tick();
+    renderProfiles(); renderChecks(); renderHistory(); clearLog(); renderSteps({}); $("quickCopy").classList.remove("show"); tick();
     toast("All data cleared");
   });
 
   // ---------- Init ----------
-  renderPax();
-  renderChecks();
-  updateNotifBtn();
-  tick();
-  // Align ticks to the second boundary for a steady display.
+  renderProfiles(); renderChecks(); renderHistory(); renderSteps({}); updateNotifBtn(); tick();
   setTimeout(function () { tick(); setInterval(tick, 250); }, 1000 - (Date.now() % 1000));
   document.addEventListener("visibilitychange", function () { if (!document.hidden) tick(); });
 })();
