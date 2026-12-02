@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Builds the Windows installer on a Linux/macOS host without wine:
 //   1. electron-builder --dir   → release/win-unpacked (icon/version stamped by after-pack.cjs)
-//   2. makensis build/installer.nsi → release/Dragon-PRO-Setup-<ver>.exe
+//   2. makensis scripts/nsis/dragon-installer.nsi → release/Dragon-PRO-Setup-<ver>.exe
 //   3. writes release/latest.yml for electron-updater (GitHub Releases)
 import { execFileSync } from 'child_process';
 import crypto from 'crypto';
@@ -23,7 +23,7 @@ if (!nsisRoot) throw new Error('NSIS not found in electron-builder cache – run
 const makensis = path.join(nsisRoot, process.platform === 'darwin' ? 'mac' : 'linux', 'makensis');
 fs.chmodSync(makensis, 0o755);
 const out = path.resolve('release', `Dragon-PRO-Setup-${v}.exe`);
-execFileSync(makensis, ['-V2', `-DVERSION=${v}`, `-DSRCDIR=${path.resolve('release/win-unpacked')}`, `-DOUTFILE=${out}`, `-DICON=${path.resolve('build/icon.ico')}`, 'build/installer.nsi'],
+execFileSync(makensis, ['-V2', `-DVERSION=${v}`, `-DSRCDIR=${path.resolve('release/win-unpacked')}`, `-DOUTFILE=${out}`, `-DICON=${path.resolve('build/icon.ico')}`, 'scripts/nsis/dragon-installer.nsi'],
   { stdio: 'inherit', env: { ...process.env, NSISDIR: nsisRoot, NSISCONFDIR: nsisRoot } });
 
 const buf = fs.readFileSync(out);
