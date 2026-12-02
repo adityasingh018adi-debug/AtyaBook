@@ -15,7 +15,7 @@
     "test": "vitest run",
     "e2e": "npm run build && node tests/e2e/smoke.mjs",
     "start": "npm run build && electron .",
-    "dist:win": "npm run build && electron-builder --win nsis --x64",
+    "dist:win": "npm run build && node scripts/dist-win.mjs",
     "license:issue": "node scripts/issue-license.mjs",
     "icons": "node scripts/make-icons.mjs",
     "dist:win:nowine": "npm run build && node scripts/build-installer.mjs"
@@ -86,14 +86,6 @@
       "deleteAppDataOnUninstall": false,
       "runAfterFinish": true
     },
-    "publish": [
-      {
-        "provider": "github",
-        "owner": "adityasingh018adi-debug",
-        "repo": "AtyaBook",
-        "releaseType": "release"
-      }
-    ],
     "afterPack": "scripts/after-pack.cjs"
   }
 }

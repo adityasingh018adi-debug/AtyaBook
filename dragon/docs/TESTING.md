@@ -56,7 +56,7 @@ Screenshots from the run are in `docs/screenshots/`.
 
 ## Not covered by automated tests (manual follow‑up)
 * **Installer on real Windows.** It was built on Linux and could not be executed there because there is no working wine. Check installation, the desktop/start‑menu shortcuts, uninstall, and DPAPI key protection on Windows 10/11.
-* **Auto‑update.** This needs a published GitHub Release, and a public repo or a generic update server (see SETUP §3).
+* **Auto‑update.** This needs `DRAGON_UPDATE_URL` and a published update on your website (see SETUP §3).
 * **Razorpay live/test checkout.** This needs your Razorpay keys. Signature verification is unit‑tested.
 * **AuthorizedApiProvider.** This needs a real authorized API. The REST contract is documented in API_INTEGRATION.md.
 * **PDF ticket save dialog.** The native dialog cannot be automated. The rendering code path is shared with the History screen.
