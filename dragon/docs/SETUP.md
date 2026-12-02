@@ -64,7 +64,7 @@ npm run license:issue -- --account ACC-001 --credits 100 --days 30 > ACC-001.lic
 ```
 Users install the licence with **Tokens → Import**. Keep `license-private.pem` secret and never commit it. `release/` is git‑ignored. Sandbox runs are free. Each `AUTHORIZED_API` run consumes 1 credit.
 
-> The repository currently ships a **development** public key. Run `--keygen` before you distribute the app.
+> The app ships with the production public key generated on 2026-12-02. Keep the matching private key (`license-private.pem`) safe: without it you cannot issue licences. If it is lost or leaked, run `--keygen` again and rebuild.
 
 ## 5. Code signing (recommended for distribution)
 
