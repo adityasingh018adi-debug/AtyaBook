@@ -16,6 +16,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   updateChannel: 'stable',
   autoCheckUpdates: true,
   confirmBeforeLaunch: true,
+  alerts: { bookingReminders: true, leadMinutes: 2, runAlerts: true, sound: true, desktop: true, flash: true },
 };
 
 // Fields that never leave the main process.
@@ -216,7 +217,7 @@ export class Repo {
   getSettings(): AppSettings {
     const s = this.d.kvGet<AppSettings>('settings', DEFAULT_SETTINGS);
     const merged: AppSettings = { ...DEFAULT_SETTINGS, ...s, network: { ...DEFAULT_SETTINGS.network, ...s.network },
-      authorizedApi: { ...DEFAULT_SETTINGS.authorizedApi, ...s.authorizedApi }, razorpay: { ...DEFAULT_SETTINGS.razorpay, ...s.razorpay } };
+      authorizedApi: { ...DEFAULT_SETTINGS.authorizedApi, ...s.authorizedApi }, razorpay: { ...DEFAULT_SETTINGS.razorpay, ...s.razorpay }, alerts: { ...DEFAULT_SETTINGS.alerts, ...s.alerts } };
     merged.authorizedApi.apiKeySet = !!this.getSecret('secret.authorizedApiKey');
     merged.razorpay.secretSet = !!this.getSecret('secret.razorpaySecret');
     return merged;
@@ -225,6 +226,7 @@ export class Repo {
     if (s.network.mode === 'CORPORATE_PROXY' && !/^https?:\/\/[\w.-]+(:\d+)?\/?$/.test(s.network.proxyUrl))
       throw new Error('Proxy URL must look like http://host:port');
     if (s.authorizedApi.baseUrl && !/^https:\/\//.test(s.authorizedApi.baseUrl)) throw new Error('Authorized API base URL must use https://');
+    if (s.alerts && !(Number.isInteger(s.alerts.leadMinutes) && s.alerts.leadMinutes >= 1 && s.alerts.leadMinutes <= 60)) throw new Error('Reminder lead time must be 1–60 minutes');
     this.d.kvSet('settings', s);
   }
   setSecret(k: SecretKey, v: string) { if (v) this.d.kvSet(k, v); else this.d.kvDelete(k); }

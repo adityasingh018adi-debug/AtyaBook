@@ -1,75 +1,75 @@
 {
-  "at": "2026-12-01T21:17:11.146Z",
+  "at": "2026-12-02T06:16:18.599Z",
   "results": [
     {
       "name": "first-run: create administrator",
       "ok": true,
-      "ms": 1166
+      "ms": 857
     },
     {
       "name": "IRCTC ID: add + authorize sandbox account",
       "ok": true,
-      "ms": 896
+      "ms": 918
     },
     {
       "name": "Payment: save method",
       "ok": true,
-      "ms": 776
+      "ms": 674
     },
     {
       "name": "New Ticket: search, select train, availability, save",
       "ok": true,
-      "ms": 3342
+      "ms": 3256
     },
     {
       "name": "New Ticket: validation blocks bad input",
       "ok": true,
-      "ms": 2183
+      "ms": 1845
     },
     {
       "name": "Book Tickets: list, duplicate, delete",
       "ok": true,
-      "ms": 1185
+      "ms": 888
     },
     {
       "name": "Launch: full sandbox workflow (verification → payment approval → PNR)",
       "ok": true,
-      "ms": 4897
+      "ms": 7824
     },
     {
       "name": "History: booking saved, search works",
       "ok": true,
-      "ms": 1363
+      "ms": 1250
     },
     {
       "name": "Payment: transaction recorded with separate refund status",
       "ok": true,
-      "ms": 801
+      "ms": 548
     },
     {
       "name": "Tokens screen",
       "ok": true,
-      "ms": 465
+      "ms": 349
     },
     {
-      "name": "Settings dropdown + preferences + network",
+      "name": "Settings dropdown + preferences + alerts + network",
       "ok": true,
-      "ms": 1493
+      "ms": 1980
     },
     {
       "name": "DRAGON menu: about/version, logs, backups",
       "ok": true,
-      "ms": 858
+      "ms": 742
     },
     {
       "name": "Lock and log back in; wrong password rejected",
       "ok": true,
-      "ms": 660
+      "ms": 588
     },
     {
       "name": "data persisted encrypted on disk and reopens after restart",
       "ok": true,
-      "ms": 1225
+      "ms": 977
     }
   ]
 }

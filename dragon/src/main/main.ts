@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, ipcMain, safeStorage, session, shell } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Notification, safeStorage, session, shell } from 'electron';
 import fs from 'fs';
 import path from 'path';
 import crypto from 'crypto';
@@ -10,7 +10,8 @@ import { RunManager, STEPS } from './workflow';
 import { AuthorizedApiProvider, RailwayProvider, SandboxRailwayProvider } from './providers/railway';
 import { CheckoutOpener, PaymentGateway, RazorpayGateway, SandboxGateway } from './providers/payment';
 import { initLogger, log, readRecentLogs } from './logger';
-import { AppInfo, AppSettings, TicketConfig } from '../shared/types';
+import { AppAlert, AppInfo, AppSettings, RunState, TicketConfig } from '../shared/types';
+import { dueReminders } from '../shared/bookingWindow';
 import { validateTicket } from '../shared/validation';
 import { renderTicketHtml } from './ticket';
 
@@ -31,6 +32,9 @@ let runs: RunManager;
 let encryptionLabel = '';
 let currentUser: string | null = null;
 let backupTimer: NodeJS.Timeout | null = null;
+let reminderTimer: NodeJS.Timeout | null = null;
+const remindersSent = new Set<string>();
+const lastRunStatus = new Map<string, string>();
 const sandboxProvider = new SandboxRailwayProvider();
 
 // ------------------------------------------------------------------ key management
@@ -123,6 +127,44 @@ function setupUpdater() {
   autoUpdater.on('download-progress', (p) => send('downloading', { percent: Math.round(p.percent) }));
   autoUpdater.on('update-downloaded', (i) => send('downloaded', { version: i.version }));
   autoUpdater.on('error', (e) => send('error', { message: e.message }));
+}
+
+// ------------------------------------------------------------------ alerts & reminders
+// Alerts only inform the user. They never launch a ticket or act on a run.
+function raiseAlert(a: Omit<AppAlert, 'sound'>, force = false) {
+  const s = repo.getSettings().alerts;
+  const full: AppAlert = { ...a, sound: s.sound || force };
+  log('info', `[alert] ${a.title}`);
+  if ((s.desktop || force) && Notification.isSupported()) {
+    const n = new Notification({ title: a.title, body: a.body, icon: path.join(__dirname, '../../build/icon.png'), silent: true });
+    n.on('click', () => { if (!win) return; if (win.isMinimized()) win.restore(); win.show(); win.focus(); win.webContents.send('app:alert', { ...full, sound: false, open: true }); });
+    n.show();
+  }
+  if ((s.flash || force) && win && !win.isFocused()) win.flashFrame(true);
+  win?.webContents.send('app:alert', full);
+}
+
+function checkReminders() {
+  const s = repo.getSettings().alerts;
+  if (!s.bookingReminders) return;
+  for (const r of dueReminders(repo.listTickets(), new Date(), s.leadMinutes, remindersSent)) {
+    remindersSent.add(r.key);
+    raiseAlert({ kind: r.kind === 'open' ? 'reminder-open' : 'reminder-before', title: r.title, body: r.body, ticketId: r.ticketId });
+  }
+}
+
+const WAITING: Record<string, string> = {
+  waiting_captcha: 'type the verification code',
+  waiting_payment: 'approve the payment',
+  waiting_review: 'review availability and continue',
+};
+function onRunUpdate(st: RunState) {
+  const prev = lastRunStatus.get(st.runId);
+  lastRunStatus.set(st.runId, st.status);
+  if (st.status === prev || !repo.getSettings().alerts.runAlerts) return;
+  if (WAITING[st.status]) raiseAlert({ kind: 'run', runId: st.runId, title: `${st.ticketName}: action needed`, body: `Dragon PRO is waiting for you to ${WAITING[st.status]}.` });
+  else if (st.status === 'completed') raiseAlert({ kind: 'run', runId: st.runId, title: `${st.ticketName}: ${st.bookingStatus}`, body: `${st.environment === 'SANDBOX' ? 'Sandbox test ' : ''}PNR ${st.pnr ?? '—'}` });
+  else if (st.status === 'failed') raiseAlert({ kind: 'run', runId: st.runId, title: `${st.ticketName}: run failed`, body: (st.error ?? '').slice(0, 180) });
 }
 
 // ------------------------------------------------------------------ PDF ticket
@@ -312,6 +354,9 @@ const api: Record<string, Handler> = {
   },
   'update.download': () => autoUpdater.downloadUpdate(),
   'update.install': () => autoUpdater.quitAndInstall(),
+
+  // alerts
+  'alerts.test': () => { raiseAlert({ kind: 'test', title: 'Dragon PRO test alert', body: 'Reminders and run alerts will look and sound like this.' }, true); return true; },
 };
 
 // e2e-only hook (sandbox): lets the automated UI test read the sandbox challenge. Never enabled in normal runs.
@@ -341,6 +386,7 @@ function createWindow() {
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false },
   });
   win.once('ready-to-show', () => win?.show());
+  win.on('focus', () => win?.flashFrame(false));
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(isDev ? process.env.VITE_DEV_SERVER_URL! : 'file://')) e.preventDefault(); });
   win.webContents.on('render-process-gone', (_e, d) => log('error', 'Renderer gone: ' + d.reason));
@@ -367,7 +413,7 @@ else {
     repo = new Repo(db);
     license = new LicenseManager(db);
     runs = new RunManager({ repo, license, provider: railwayProvider, gateway: paymentGateway, log });
-    runs.on('update', (s) => win?.webContents.send('runs:update', s));
+    runs.on('update', (s: RunState) => { win?.webContents.send('runs:update', s); onRunUpdate(s); });
     if (process.env.DRAGON_E2E_USER) { // e2e test hook: pre-provision admin
       if (!repo.hasUser()) repo.createUser(process.env.DRAGON_E2E_USER, process.env.DRAGON_E2E_PASS ?? 'password123');
     }
@@ -379,6 +425,7 @@ else {
     await applyNetwork(repo.getSettings());
     registerIpc();
     scheduleBackups();
+    reminderTimer = setInterval(() => { try { checkReminders(); } catch (e: any) { log('error', 'Reminders: ' + e.message); } }, 10_000);
     setupUpdater();
     createWindow();
     if (updatesConfigured() && repo.getSettings().autoCheckUpdates) setTimeout(() => autoUpdater.checkForUpdates().catch((e) => log('warn', 'Update check: ' + e.message)), 8000);

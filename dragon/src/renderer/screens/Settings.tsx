@@ -49,6 +49,22 @@ export function Preferences({ onClose }: { onClose: () => void }) {
           <Field label={`Key secret ${s.razorpay.secretSet ? '(stored – leave blank to keep)' : ''}`}><input className="inp" type="password" value={rzSecret} onChange={(e) => setRzSecret(e.target.value)} placeholder={s.razorpay.secretSet ? '••••••••' : 'Key secret'} /></Field>
           <div className="text-[11px] text-slate-400">Secrets are stored only inside the encrypted database and are never shown again or exported.</div>
         </div>
+        <div className="card p-3.5 space-y-2.5 col-span-2" data-testid="alert-prefs">
+          <div className="sec">Reminders &amp; alerts</div>
+          <div className="grid grid-cols-2 gap-x-8 gap-y-2.5 text-[12.5px]">
+            <div className="flex justify-between items-center"><span>Remind me before a booking window opens</span><Toggle testId="alert-reminders" checked={s.alerts.bookingReminders} onChange={(v) => setS({ ...s, alerts: { ...s.alerts, bookingReminders: v } })} /></div>
+            <div className="flex justify-between items-center gap-3"><span>Minutes before opening</span>
+              <input data-testid="alert-lead" className="inp w-20" type="number" min={1} max={60} value={s.alerts.leadMinutes} onChange={(e) => setS({ ...s, alerts: { ...s.alerts, leadMinutes: Math.round(Number(e.target.value)) || 1 } })} /></div>
+            <div className="flex justify-between items-center"><span>Alert when a run needs me (verification, payment)</span><Toggle checked={s.alerts.runAlerts} onChange={(v) => setS({ ...s, alerts: { ...s.alerts, runAlerts: v } })} /></div>
+            <div className="flex justify-between items-center"><span>Play a sound</span><Toggle checked={s.alerts.sound} onChange={(v) => setS({ ...s, alerts: { ...s.alerts, sound: v } })} /></div>
+            <div className="flex justify-between items-center"><span>Windows notification</span><Toggle checked={s.alerts.desktop} onChange={(v) => setS({ ...s, alerts: { ...s.alerts, desktop: v } })} /></div>
+            <div className="flex justify-between items-center"><span>Flash the taskbar button</span><Toggle checked={s.alerts.flash} onChange={(v) => setS({ ...s, alerts: { ...s.alerts, flash: v } })} /></div>
+          </div>
+          <div className="flex items-center gap-3">
+            <button data-testid="alert-test" className="btn-ghost shrink-0 whitespace-nowrap" onClick={() => act(() => call('alerts.test'))}>Test alert</button>
+            <span className="text-[11px] text-slate-400">Reminders only tell you when to be ready. Dragon PRO never starts a booking by itself. Keep the app running (it can be minimized) to receive them.</span>
+          </div>
+        </div>
         <div className="card p-3.5 space-y-2.5">
           <div className="sec">Change login password</div>
           <input className="inp" type="password" placeholder="Current password" value={pw.old} onChange={(e) => setPw({ ...pw, old: e.target.value })} />

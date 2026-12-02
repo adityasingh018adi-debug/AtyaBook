@@ -6,6 +6,8 @@ import {
   Availability, CLASSES, ENGINES, GATEWAYS, MAX_PASSENGERS, MODES, PROVIDER_ENVS, Passenger, ProviderAccount, QUOTAS, TicketConfig, TrainInfo,
 } from '../../shared/types';
 import { emptyTicket, normalizeStation, trainNumber, validateTicket, ValidationIssue } from '../../shared/validation';
+import { formatCountdown, formatIst, windowPhase } from '../../shared/bookingWindow';
+import { useNow } from '../components/alerts';
 
 const GENDERS = ['Male', 'Female', 'Transgender'] as const;
 const BERTHS = ['No Preference', 'Lower', 'Middle', 'Upper', 'Side Lower', 'Side Upper'] as const;
@@ -26,6 +28,8 @@ export default function NewTicket(props: { editId: number | null; onClose: () =>
   const { toast, confirm } = useUi();
   const act = useAction();
   const loaded = useRef(false);
+  const now = useNow();
+  const win = windowPhase(t.date, t.quota, t.cls, now);
 
   useEffect(() => {
     void (async () => {
@@ -143,6 +147,16 @@ export default function NewTicket(props: { editId: number | null; onClose: () =>
           <select data-testid="quota" className="inp" value={t.quota} onChange={(e) => { set('quota', e.target.value); setAvl(null); }}>{QUOTAS.map((q) => <option key={q}>{q}</option>)}</select></div>
         <button data-testid="availability" className="btn-primary w-[110px]" disabled={busy === 'avl'} onClick={availability}>{busy === 'avl' ? '…' : 'Availability'}</button>
       </div>
+      {win.window && (
+        <div className="mt-2 text-[11.5px] flex items-center gap-2" data-testid="window-info">
+          <span className="text-slate-400">⏰ Booking opens</span>
+          <b>{formatIst(win.window.opensAt)}</b>
+          <span className="text-slate-400">({win.window.label}{!t.cls && t.quota.includes('TATKAL') ? ' – pick a class for the exact time' : ''})</span>
+          {win.phase === 'open' ? <span className="chip bg-emerald-500/25 text-emerald-300">OPEN NOW</span>
+            : win.phase === 'departed' ? <span className="chip bg-rose-500/20 text-rose-300">Journey date passed</span>
+            : <span className={`font-mono font-bold ${win.phase === 'soon' ? 'text-amber-300' : 'text-cyanx'}`}>in {formatCountdown(win.msLeft)}</span>}
+        </div>
+      )}
       {avl && (
         <div className="mt-2 text-[12px] card px-3 py-1.5 flex gap-4" data-testid="avl-result">
           <span>Status: <b className={avl.status.startsWith('AVAILABLE') ? 'text-emerald-300' : avl.status.startsWith('RAC') ? 'text-amber-300' : 'text-rose-300'}>{avl.status}</b></span>

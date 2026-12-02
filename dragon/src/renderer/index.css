@@ -37,7 +37,7 @@ input, textarea, select { @apply select-text; }
   .th { @apply text-[10.5px] font-bold uppercase tracking-wide text-cyanx/90 text-left px-2 py-2; }
   .td { @apply px-2 py-2 text-[12px] border-t border-white/[.06]; }
   .chip { @apply inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-bold; }
-  .dock-btn { @apply h-9 px-5 rounded-full text-[13px] font-bold text-white transition hover:brightness-110 active:scale-95 flex items-center gap-1.5 shadow-[0_3px_10px_rgba(0,0,0,.35)] whitespace-nowrap; }
+  .dock-btn { @apply h-9 px-3 xl:px-4 rounded-full text-[12px] xl:text-[13px] shrink-0 font-bold text-white transition hover:brightness-110 active:scale-95 flex items-center gap-1.5 shadow-[0_3px_10px_rgba(0,0,0,.35)] whitespace-nowrap; }
 }
 
 .drag { -webkit-app-region: drag; }
