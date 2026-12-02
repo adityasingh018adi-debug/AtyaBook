@@ -1,16 +1,16 @@
 # Dragon PRO: Testing report
 
-**Build:** v1.0.0 · Electron 33.2.1 · Node 22 · tested 2026‑12‑01 on Linux x64 (Xvfb). The Windows installer was built with `dist:win:nowine`.
+**Build:** v1.0.0 · Electron 33.2.1 · Node 22 · tested 2026‑12‑02 on Linux x64 (Xvfb). The Windows installer was built with `dist:win:nowine`.
 
 ## Summary
 | Suite | Result |
 |---|---|
 | TypeScript typecheck (main + renderer) | ✅ 0 errors |
-| Unit / integration tests (`npm test`, vitest) | ✅ **23 / 23 passed** |
+| Unit / integration tests (`npm test`, vitest) | ✅ **32 / 32 passed** |
 | End‑to‑end UI tests (`npm run e2e`, Playwright driving the real Electron app) | ✅ **14 / 14 passed** |
 | Windows packaging | ✅ `Dragon-PRO-Setup-1.0.0.exe` (85 MB NSIS, x64), `latest.yml`, exe icon and version info stamped |
 
-## Unit / integration tests (`tests/unit/core.test.ts`)
+## Unit / integration tests (`tests/unit/core.test.ts`, `tests/unit/bookingWindow.test.ts`)
 | Area | What is verified |
 |---|---|
 | Encryption | AES‑GCM round trip; a wrong key is rejected |
@@ -21,6 +21,8 @@
 | Export / import | round trip into a fresh DB; foreign files rejected |
 | Cleanup | cache (TTL), drafts, completed runs only |
 | Settings | rejects non‑HTTPS API and malformed proxy |
+| Booking window | Tatkal AC 10:00 / non‑AC 11:00 IST the day before; other quotas 08:00 IST, 60 days before; month and year boundaries; phases (upcoming / soon / open / departed); countdown format |
+| Reminders | fire once inside the lead time and once at opening; not long after opening; skipped for booked, running or unsaved tickets |
 | Validation | stations, date window (past / >60 days), mobile, names, ages, Tatkal ≤4, Senior Citizen age, launch‑only fields |
 | Licence | signed install, tamper rejected, credits consumed to zero, expired licence |
 | Payments | Razorpay HMAC signature verification; secrets redacted in logs |
@@ -40,14 +42,14 @@
 | First run: create administrator | PASS |
 | IRCTC ID: add and authorize sandbox account | PASS |
 | Payment: save method | PASS |
-| New Ticket: search, swap, select train, availability, 2 passengers, save | PASS |
+| New Ticket: search, swap, select train, availability, booking‑window time shown, 2 passengers, save | PASS |
 | New Ticket: validation blocks bad input | PASS |
-| Book Tickets: list, duplicate, delete | PASS |
-| Launch: full workflow (verification → payment needs the checkbox → PNR) | PASS |
+| Book Tickets: list, "Opens in" countdown, dock countdown, duplicate, delete | PASS |
+| Launch: full workflow (verification → hide run → "action needed" alert → reopen → payment needs the checkbox → PNR) | PASS |
 | History: booking saved, search works | PASS |
 | Payment: transaction recorded with separate refund status | PASS |
 | Tokens screen | PASS |
-| Settings dropdown, Clear cache, Preferences save, Network | PASS |
+| Settings dropdown, Clear cache, test alert banner, reminder lead time saved, Preferences save, Network | PASS |
 | DRAGON menu: About/version, Error logs, Backups | PASS |
 | Lock, wrong password rejected, log back in | PASS |
 | Restart: data persisted encrypted (no plaintext) and reloads | PASS |
@@ -59,6 +61,7 @@ Screenshots from the run are in `docs/screenshots/`.
 * **Auto‑update.** This needs `DRAGON_UPDATE_URL` and a published update on your website (see SETUP §3).
 * **Razorpay live/test checkout.** This needs your Razorpay keys. Signature verification is unit‑tested.
 * **AuthorizedApiProvider.** This needs a real authorized API. The REST contract is documented in API_INTEGRATION.md.
+* **Windows notifications and sound.** The banner and alert logic are tested; the Windows toast and the chime need a real PC (Settings ▾ → Application preferences → Test alert).
 * **PDF ticket save dialog.** The native dialog cannot be automated. The rendering code path is shared with the History screen.
 
 ## How to rerun

@@ -76,6 +76,8 @@ await check('New Ticket: search, select train, availability, save', async () => 
   await win.getByTestId('mobile').fill('9876543210');
   await win.getByTestId('confirm-only').click(); // allow RAC/WL in sandbox
   await win.getByTestId('ticket-name').fill('gkp_bdts_ravi');
+  const info = await win.getByTestId('window-info').innerText();
+  if (!/10:00 IST|11:00 IST|08:00 IST/.test(info)) throw new Error('booking-window info missing: ' + info);
   await shot('03-new-ticket');
   await win.getByTestId('save').click();
   await win.getByText('Ticket "gkp_bdts_ravi" saved').waitFor();
@@ -94,6 +96,8 @@ await check('Book Tickets: list, duplicate, delete', async () => {
   await win.getByTestId('ticket-row').first().waitFor();
   await win.getByTestId('ticket-dup').first().click();
   await win.waitForFunction(() => document.querySelectorAll('[data-testid=ticket-row]').length === 2);
+  await win.getByTestId('row-countdown').first().waitFor();
+  await win.getByTestId('next-window').waitFor();
   await shot('04-book-tickets');
   await win.getByTestId('ticket-del').first().click();
   await win.getByTestId('confirm-ok').click();
@@ -111,6 +115,11 @@ await check('Launch: full sandbox workflow (verification → payment approval �
   const answer = await call('test.sandboxChallenge', req);
   await win.getByTestId('captcha-input').fill(answer);
   await win.getByTestId('captcha-submit').click();
+  // hide the run: when it reaches payment approval, an alert banner must call the user back
+  await win.getByRole('button', { name: 'Hide' }).click();
+  await win.getByTestId('alert-banner').filter({ hasText: 'action needed' }).waitFor({ timeout: 15000 });
+  await shot('16-run-alert');
+  await win.getByTestId('alert-open').click();
   await win.getByTestId('pay-approve').waitFor({ timeout: 15000 });
   await shot('10-run-payment');
   if (await win.getByTestId('pay-approve').isEnabled()) throw new Error('payment must require explicit authorization checkbox');
@@ -147,7 +156,7 @@ await check('Tokens screen', async () => {
   await shot('05-tokens');
 });
 
-await check('Settings dropdown + preferences + network', async () => {
+await check('Settings dropdown + preferences + alerts + network', async () => {
   await win.getByTestId('nav-settings').click();
   await win.getByTestId('settings-menu').waitFor();
   await shot('12-settings-menu');
@@ -157,8 +166,15 @@ await check('Settings dropdown + preferences + network', async () => {
   await win.getByText('⚙ Application preferences').click();
   await win.getByTestId('prefs').waitFor();
   await shot('13-preferences');
+  await win.getByTestId('alert-test').click();
+  await win.getByTestId('alert-banner').waitFor();
+  await shot('15-alert');
+  await win.getByRole('button', { name: 'Dismiss' }).click();
+  await win.getByTestId('alert-lead').fill('5');
   await win.getByTestId('prefs-save').click();
   await win.getByText('Preferences saved').waitFor();
+  const st = await call('settings.get');
+  if (st.alerts.leadMinutes !== 5) throw new Error('reminder lead time not saved');
   await win.getByTestId('nav-settings').click();
   await win.getByText('Network configuration').click();
   await win.getByTestId('network').waitFor();

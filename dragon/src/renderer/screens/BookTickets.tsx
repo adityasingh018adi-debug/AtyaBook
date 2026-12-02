@@ -3,6 +3,7 @@ import { call } from '../api';
 import { Empty, Panel, StatusChip, useAction, useUi } from '../components/ui';
 import { TicketConfig } from '../../shared/types';
 import { trainNumber } from '../../shared/validation';
+import { useNow, WindowBadge } from '../components/alerts';
 
 const QT: Record<string, string> = { GENERAL: 'GN', TATKAL: 'TQ', 'PREMIUM TATKAL': 'PT', LADIES: 'LD', 'SENIOR CITIZEN': 'SS' };
 const fmt = (d: string) => (d ? d.split('-').reverse().join('-') : '');
@@ -11,6 +12,7 @@ export default function BookTickets(props: { onClose: () => void; refreshKey: nu
   const [list, setList] = useState<TicketConfig[]>([]);
   const act = useAction();
   const { confirm } = useUi();
+  const now = useNow();
   const load = () => call<TicketConfig[]>('tickets.list').then(setList);
   useEffect(() => { void load(); }, [props.refreshKey]);
 
@@ -21,7 +23,7 @@ export default function BookTickets(props: { onClose: () => void; refreshKey: nu
         <div className="card overflow-hidden">
           <table className="w-full">
             <thead><tr>
-              {['Train No', 'Name', 'From', 'To', 'Date', 'Passengers', 'QT', 'CLS', 'Env', 'Status', 'Open', 'Edit', 'Copy', 'Delete'].map((h) => <th key={h} className="th">{h}</th>)}
+              {['Train No', 'Name', 'From', 'To', 'Date', 'Passengers', 'QT', 'CLS', 'Env', 'Opens in', 'Status', 'Open', 'Edit', 'Copy', 'Delete'].map((h) => <th key={h} className="th">{h}</th>)}
             </tr></thead>
             <tbody>
               {list.map((t) => (
@@ -35,6 +37,7 @@ export default function BookTickets(props: { onClose: () => void; refreshKey: nu
                   <td className="td font-bold">{QT[t.quota] ?? t.quota}</td>
                   <td className="td font-bold">{t.cls}</td>
                   <td className="td text-[10.5px]">{t.providerEnv === 'SANDBOX' ? 'SBX' : 'API'}</td>
+                  <td className="td"><WindowBadge date={t.date} quota={t.quota} cls={t.cls} now={now} testId="row-countdown" /></td>
                   <td className="td"><StatusChip s={t.status} /></td>
                   <td className="td"><button data-testid="ticket-open" className="btn-primary btn-sm" onClick={() => props.onLaunch(t.id!)}>Open</button></td>
                   <td className="td"><button className="btn-ghost btn-sm" onClick={() => props.onEdit(t.id!)}>Edit</button></td>

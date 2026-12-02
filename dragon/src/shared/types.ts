@@ -159,7 +159,19 @@ export interface AppSettings {
   updateChannel: 'stable' | 'beta';
   autoCheckUpdates: boolean;
   confirmBeforeLaunch: boolean;
+  alerts: AlertSettings;
 }
+
+export interface AlertSettings {
+  bookingReminders: boolean; // remind before a saved ticket's booking window opens
+  leadMinutes: number; // how many minutes before opening
+  runAlerts: boolean; // alert when a run needs verification, review or payment approval
+  sound: boolean;
+  desktop: boolean; // Windows notification
+  flash: boolean; // flash the taskbar button
+}
+
+export interface AppAlert { kind: 'reminder-before' | 'reminder-open' | 'run' | 'test'; title: string; body: string; ticketId?: number; runId?: string; sound: boolean }
 
 export interface AppInfo {
   name: string;
