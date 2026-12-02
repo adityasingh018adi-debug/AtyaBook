@@ -109,6 +109,10 @@ function scheduleBackups() {
 }
 
 // ------------------------------------------------------------------ updater
+// The update address is baked in at build time (resources/app-update.yml, from DRAGON_UPDATE_URL).
+const updatesConfigured = () => app.isPackaged && fs.existsSync(path.join(process.resourcesPath, 'app-update.yml'));
+const NOT_CONFIGURED = 'Automatic updates are not configured for this build. Install new versions manually.';
+
 function setupUpdater() {
   autoUpdater.autoDownload = false;
   autoUpdater.logger = { info: (m: any) => log('info', '[update] ' + m), warn: (m: any) => log('warn', '[update] ' + m), error: (m: any) => log('error', '[update] ' + m), debug: () => {} } as any;
@@ -303,6 +307,7 @@ const api: Record<string, Handler> = {
   // updates
   'update.check': async () => {
     if (!app.isPackaged) return { status: 'dev', message: 'Updates are only available in the installed app' };
+    if (!updatesConfigured()) return { status: 'dev', message: NOT_CONFIGURED };
     const r = await autoUpdater.checkForUpdates(); return { status: 'ok', version: r?.updateInfo.version };
   },
   'update.download': () => autoUpdater.downloadUpdate(),
@@ -376,7 +381,7 @@ else {
     scheduleBackups();
     setupUpdater();
     createWindow();
-    if (app.isPackaged && repo.getSettings().autoCheckUpdates) setTimeout(() => autoUpdater.checkForUpdates().catch((e) => log('warn', 'Update check: ' + e.message)), 8000);
+    if (updatesConfigured() && repo.getSettings().autoCheckUpdates) setTimeout(() => autoUpdater.checkForUpdates().catch((e) => log('warn', 'Update check: ' + e.message)), 8000);
   });
   app.on('window-all-closed', () => { try { db?.close(); } catch { /* ignore */ } app.quit(); });
 }

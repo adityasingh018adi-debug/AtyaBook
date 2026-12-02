@@ -39,19 +39,27 @@ npm run typecheck && npm test
 ### Windows installer
 * **On Windows (recommended):** `npm run dist:win`. This runs electron-builder NSIS and writes `release/Dragon-PRO-Setup-<v>.exe` and `latest.yml`.
 * **On Linux/macOS without wine:** `npm run dist:win:nowine`. This packages with electron-builder (`--dir`), stamps the icon and version with `resedit`, compiles `scripts/nsis/dragon-installer.nsi` with `makensis`, and writes `latest.yml`.
-* **CI:** `.github/workflows/dragon-windows.yml` builds on `windows-latest`. You can run it manually, or push a tag `dragon-v1.0.1` to also publish a GitHub Release.
+* **CI:** `.github/workflows/dragon-windows.yml` builds on `windows-latest` when you run it from the Actions tab or push a tag such as `dragon-v1.0.1`. Download the installer from the run's **Artifacts** section (**Dragon-PRO-Windows**).
 
 ### Icons
 `build/icon.svg` is the source. Run `npm run icons` to regenerate `icon.png` (512 px) and the multi‑size `icon.ico`.
 
-## 3. Updates
+## 3. Updates (from your own website)
 
-`electron-updater` checks GitHub Releases of the repository named in `package.json` (`build.publish`):
-1. Bump `version` in `package.json`.
-2. Build the installer and upload **both** `Dragon-PRO-Setup-<v>.exe` and `latest.yml` to a GitHub Release. The tag workflow does this for you.
-3. Installed apps check on start, and from **DRAGON ▾ → Check for updates**. The user then downloads the update and picks *Restart & install*.
+The app checks a folder on your website for `latest.yml`. The address is fixed when the installer is built.
 
-> If the repository is **private**, the updater cannot read its releases anonymously. Either publish releases in a public repository (change `build.publish`), or use a `generic` provider that points to your own HTTPS server hosting `latest.yml` and the exe.
+**One-time setup**
+1. Choose an HTTPS folder on your site, for example `https://yourdomain.com/dragon/`.
+2. In GitHub, go to **Settings → Secrets and variables → Actions → Variables** and add a repository variable `DRAGON_UPDATE_URL` with that address. For local builds, set the environment variable instead: `DRAGON_UPDATE_URL=https://… npm run dist:win`.
+3. Rebuild the installer and give users that build. Installers built without the variable have updates turned off and show "Automatic updates are not configured".
+
+**Publishing an update**
+1. Bump `version` in `package.json` and commit.
+2. Run the Windows build workflow, or push a tag `dragon-v<version>`.
+3. From the run's **Artifacts**, upload **both** `Dragon-PRO-Setup-<version>.exe` and `latest.yml` to the folder on your website, replacing the old `latest.yml`.
+4. Installed apps check on start and from **DRAGON ▾ → Check for updates**. The user downloads the update and picks *Restart & install*.
+
+The folder must be reachable over HTTPS without a login. The exe file name inside `latest.yml` must match the uploaded file name, so upload the files exactly as built.
 
 ## 4. Licences (Tokens screen)
 
@@ -66,9 +74,14 @@ Users install the licence with **Tokens → Import**. Keep `license-private.pem`
 
 > The app ships with the production public key generated on 2026-12-02. Keep the matching private key (`license-private.pem`) safe: without it you cannot issue licences. If it is lost or leaked, run `--keygen` again and rebuild.
 
-## 5. Code signing (recommended for distribution)
+## 5. Code signing (removes the SmartScreen warning)
 
-Set `CSC_LINK` (a .pfx file or base64) and `CSC_KEY_PASSWORD` in CI, and remove `"signAndEditExecutable": false` from `package.json → build.win`. electron-builder then signs the app and installer, which removes the SmartScreen warnings.
+1. Buy a Windows code-signing certificate (OV or EV) from a certificate authority such as Sectigo or DigiCert, and export it as a `.pfx` file with a password.
+2. Convert it to base64. On Windows PowerShell: `[Convert]::ToBase64String([IO.File]::ReadAllBytes("cert.pfx")) | Set-Clipboard`.
+3. In GitHub, go to **Settings → Secrets and variables → Actions → Secrets** and add `WIN_CSC_LINK` (the base64 text) and `WIN_CSC_KEY_PASSWORD` (the password).
+4. Run the Windows build workflow. Its **Check signature** step should show `Status: Valid`.
+
+Without these secrets, the workflow still builds, but the installer is unsigned. EV certificates stored on a hardware token can't be used this way; they need a cloud signing service instead.
 
 ## 6. Configuration reference (Settings ▾ → Application preferences)
 

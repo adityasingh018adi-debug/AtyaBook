@@ -13,9 +13,18 @@ const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 const v = pkg.version;
 execFileSync('npx', ['electron-builder', '--win', 'dir', '--x64', '--publish', 'never'], { stdio: 'inherit' });
 
-// electron-updater needs resources/app-update.yml (electron-builder only writes it for installer targets)
-const pub = pkg.build.publish[0];
-fs.writeFileSync('release/win-unpacked/resources/app-update.yml', `owner: ${pub.owner}\nrepo: ${pub.repo}\nprovider: github\nupdaterCacheDirName: dragon-pro-updater\n`);
+// Auto-update: set DRAGON_UPDATE_URL (https folder on your website that will hold the
+// installer + latest.yml). Without it the app shows "updates not configured".
+const updateUrl = (process.env.DRAGON_UPDATE_URL || '').trim();
+const updYml = 'release/win-unpacked/resources/app-update.yml';
+if (updateUrl) {
+  if (!/^https:\/\//.test(updateUrl)) throw new Error('DRAGON_UPDATE_URL must start with https://');
+  fs.writeFileSync(updYml, `provider: generic\nurl: ${updateUrl.replace(/\/?$/, '/')}\nupdaterCacheDirName: dragon-pro-updater\n`);
+  console.log('  • auto-update URL:', updateUrl);
+} else {
+  fs.rmSync(updYml, { force: true });
+  console.log('  • DRAGON_UPDATE_URL not set – auto-update disabled in this build');
+}
 
 const cache = process.env.ELECTRON_BUILDER_CACHE || path.join(os.homedir(), '.cache', 'electron-builder');
 const nsisRoot = fs.readdirSync(path.join(cache, 'nsis')).filter((d) => d.startsWith('nsis-3')).map((d) => path.join(cache, 'nsis', d))[0];

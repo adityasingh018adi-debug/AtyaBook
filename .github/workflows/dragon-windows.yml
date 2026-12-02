@@ -11,6 +11,14 @@ jobs:
     defaults:
       run:
         working-directory: dragon
+        shell: bash
+    env:
+      # Optional repository variable: https folder on your website that serves updates.
+      DRAGON_UPDATE_URL: ${{ vars.DRAGON_UPDATE_URL }}
+      # Optional repository secrets: code-signing certificate (.pfx as base64) and its password.
+      # When WIN_CSC_LINK is empty the installer is built unsigned.
+      CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+      CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,15 +30,13 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - name: Build installer (electron-builder NSIS)
-        run: npm run build && npx electron-builder --win nsis --x64 --publish never
+        run: npm run dist:win
+      - name: Check signature
+        shell: pwsh
+        run: Get-AuthenticodeSignature release/*.exe | Format-List Status,StatusMessage,SignerCertificate
       - uses: actions/upload-artifact@v4
         with:
           name: Dragon-PRO-Windows
           path: |
             dragon/release/*.exe
             dragon/release/latest.yml
-      - name: Publish GitHub release (tags only)
-        if: startsWith(github.ref, 'refs/tags/')
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx electron-builder --win nsis --x64 --publish always

@@ -18,7 +18,7 @@ The interface follows the reference OCEAN layout: a bottom dock of rounded butto
 * **IRCTC ID**: provider account references only. No passwords or OTPs are stored. Shows connection, health and authorization status, and supports bulk add.
 * **Payment**: saved gateway plus backup, and a transactions table with payment status and refund status.
 * **History**: search, journey‑date filters, CSV export and PDF ticket download.
-* **App**: login screen, encrypted local DB, automatic backups, auto‑update (GitHub Releases), error logs and version display.
+* **App**: login screen, encrypted local DB, automatic backups, auto‑update from your own website, error logs and version display.
 
 ## Compliance by design
 
