@@ -38,7 +38,7 @@ npm run typecheck && npm test
 
 ### Windows installer
 * **On Windows (recommended):** `npm run dist:win`. This runs electron-builder NSIS and writes `release/Dragon-PRO-Setup-<v>.exe` and `latest.yml`.
-* **On Linux/macOS without wine:** `npm run dist:win:nowine`. This packages with electron-builder (`--dir`), stamps the icon and version with `resedit`, compiles `build/installer.nsi` with `makensis`, and writes `latest.yml`.
+* **On Linux/macOS without wine:** `npm run dist:win:nowine`. This packages with electron-builder (`--dir`), stamps the icon and version with `resedit`, compiles `scripts/nsis/dragon-installer.nsi` with `makensis`, and writes `latest.yml`.
 * **CI:** `.github/workflows/dragon-windows.yml` builds on `windows-latest`. You can run it manually, or push a tag `dragon-v1.0.1` to also publish a GitHub Release.
 
 ### Icons

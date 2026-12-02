@@ -1,4 +1,5 @@
-; Dragon PRO – Windows installer (NSIS). Used by scripts/build-installer.mjs when the
+; Dragon PRO – Windows installer (NSIS). Kept outside build/ because electron-builder
+; treats build/installer.nsi as a full replacement for its own script. Used by scripts/build-installer.mjs when the
 ; installer is built on a non-Windows host. On Windows/CI, `npm run dist:win` (electron-builder) is used.
 Unicode true
 !include "MUI2.nsh"
