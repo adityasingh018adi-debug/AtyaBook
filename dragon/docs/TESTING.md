@@ -1,6 +1,6 @@
 # Dragon PRO: Testing report
 
-**Build:** v1.0.0 · Electron 33.2.1 · Node 22 · tested 2026‑12‑02 on Linux x64 (Xvfb). The Windows installer was built with `dist:win:nowine`.
+**Build:** v1.1.0 · Electron 33.2.1 · Node 22 · tested 2026‑12‑02 on Linux x64 (Xvfb) and on the GitHub Actions Windows runner (typecheck, tests, electron-builder NSIS).
 
 ## Summary
 | Suite | Result |
@@ -8,7 +8,7 @@
 | TypeScript typecheck (main + renderer) | ✅ 0 errors |
 | Unit / integration tests (`npm test`, vitest) | ✅ **32 / 32 passed** |
 | End‑to‑end UI tests (`npm run e2e`, Playwright driving the real Electron app) | ✅ **14 / 14 passed** |
-| Windows packaging | ✅ `Dragon-PRO-Setup-1.0.0.exe` (85 MB NSIS, x64), `latest.yml`, exe icon and version info stamped |
+| Windows packaging | ✅ `Dragon-PRO-Setup-1.1.0.exe` (85 MB NSIS, x64), `latest.yml`, exe icon and version info stamped |
 
 ## Unit / integration tests (`tests/unit/core.test.ts`, `tests/unit/bookingWindow.test.ts`)
 | Area | What is verified |
